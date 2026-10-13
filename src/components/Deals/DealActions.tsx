@@ -4,9 +4,10 @@ import { ShoppingBag, Heart, Eye } from "lucide-react";
 
 interface Props {
   revealed: boolean;
+  label: string;
 }
 
-const DealActions = ({ revealed }: Props) => {
+const DealActions = ({ label, revealed }: Props) => {
   const [saved, setSaved] = useState(false);
   return (
     <motion.div

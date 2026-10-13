@@ -1360,6 +1360,13 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   variations={variations}
                   onVariationsChange={() => {}}
                   sellingPrice={formik.values.selling_price}
+                  gallery={product?.gallery_images ?? []}
+                  onGalleryChange={async () => {
+                    // refetch the product so gallery_images updates
+                    if (product?.id) {
+                      await fetchVariations(product.id);
+                    }
+                  }}
                 />
               </div>
             )}

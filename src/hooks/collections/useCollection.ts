@@ -34,9 +34,14 @@ export const useCollection = (collection: CollectionType, limit: number = 10) =>
         default:
           throw new Error('Invalid collection type');
              }
-        setProducts(response.data || []);
+
+            
+
+        const payload = (response as any)?.data ?? response;
+        const productsArray = Array.isArray(payload) ? payload : Array.isArray((payload as any)?.data)?(payload as any).data: [];
+        setProducts(productsArray);
          } catch (err: any) {
-                console.error(`Error fetching ${collection}:`, err);
+                
                 setError(err.message || 'An error occurred while fetching the collection.');
                const msg = err.response?.data?.message || 'An error occurred while fetching the collection.';
                 toast.error(msg); 

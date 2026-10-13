@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { productService } from '../../api/services/productService';
-import type { ProductImage } from '../../types/product.types';
+import type { ProductImage, ProductImageAttributes } from '../../types/product.types';
 
 interface UseProductImagesReturn {
   images: ProductImage[];
@@ -8,7 +8,12 @@ interface UseProductImagesReturn {
   uploading: boolean;
   error: string | null;
   fetchImages: (productId: number) => Promise<void>;
-  uploadImages: (productId: number, files: File[]) => Promise<void>;
+  uploadImages: (productId: number, files: File[], attributes?: ProductImageAttributes,) => Promise<void>;
+  uploadImage: (
+    productId: number,
+    file: File,
+    attributes?: ProductImageAttributes,
+  ) => Promise<ProductImage>;
   deleteImage: (productId: number, imageId: number) => Promise<void>;
   setPrimary: (productId: number, imageId: number) => Promise<void>;
   reorderImages: (productId: number, orderedIds: number[]) => Promise<void>;
@@ -47,11 +52,13 @@ export function useProductImages(): UseProductImagesReturn {
     }
   }, []);
 
-  const uploadImages = useCallback(async (productId: number, files: File[]) => {
+  const uploadImages = useCallback(async (productId: number, files: File[], attributes?: ProductImageAttributes,) => {
     setUploading(true);
     setError(null);
+     const created: ProductImage[] = [];
     try {
-      const res = await productService.uploadImages(productId, files);
+      
+      const res = await productService.uploadImages(productId, files, attributes);
       if (res.success) {
         // Normalize response to an array
         let newImages: ProductImage[] = [];
@@ -71,6 +78,34 @@ export function useProductImages(): UseProductImagesReturn {
       setUploading(false);
     }
   }, []);
+
+  // hooks/products/useProductImages.ts
+
+const uploadImage = useCallback(
+  async (
+    productId: number,
+    file: File,
+    attributes?: ProductImageAttributes,
+  ): Promise<ProductImage> => {
+    setUploading(true);
+    setError(null);
+    try {
+      const res = await productService.uploadImage(productId, file, attributes);
+      if (!res.success || !res.data) {
+        throw new Error(res.message || 'Upload failed');
+      }
+      const created = res.data as ProductImage;
+      setImages((prev) => [...prev, created]);
+      return created;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Upload failed');
+      throw err;
+    } finally {
+      setUploading(false);
+    }
+  },
+  [],
+);
 
   const deleteImage = useCallback(async (productId: number, imageId: number) => {
     try {
@@ -124,5 +159,6 @@ export function useProductImages(): UseProductImagesReturn {
     deleteImage,
     setPrimary,
     reorderImages,
+    uploadImage
   };
 }

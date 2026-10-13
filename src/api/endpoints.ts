@@ -72,4 +72,6 @@ export const ENDPOINTS = {
   PUBLIC_DISCOUNT: '/promotions',
 
   COLLECTIONS: '/collections',
+
+  LAUNCHES: '/launches',
 }

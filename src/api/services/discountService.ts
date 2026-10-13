@@ -91,6 +91,10 @@ export const promotionService = {
     });
   },
 
+   
+
+  
+
   /**
    * Get discounts that apply to a specific product (with optional quantity)
    */
@@ -103,6 +107,8 @@ export const promotionService = {
     });
   },
 
+  
+
   calculateCart: (
     items: CartItemForDiscount[]
   ): Promise<ApiResponse<CartDiscountResult>> => {
@@ -110,5 +116,9 @@ export const promotionService = {
       items: items.map(({ product_id, quantity }) => ({ product_id, quantity })),
     });
   },
+
+  getActiveDeals: (limit = 6) => API.get(`${ENDPOINTS.PUBLIC_DISCOUNT}/deals`, { params: { limit } }),
+
+  
 
 }

@@ -5,9 +5,11 @@ interface Props {
   accent: string;
   rotation: number;
   hovered: boolean;
+  image?: string | null;
+  alt?: string;
 }
 
-const DealImage = ({ accent, rotation, hovered }: Props) => {
+const DealImage = ({ accent, rotation, hovered, image, alt = "" }: Props) => {
   return (
     <div className="relative flex flex-col items-center">
       <motion.div

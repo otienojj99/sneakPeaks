@@ -24,8 +24,8 @@ const PromoBanner: React.FC = ({ targetDate }: Props) => {
       <PromoDecorations />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 grid md:grid-cols-[45fr_55fr] gap-12 items-center">
-        <PromoContent targetDate={deadline} />
-        <PromoImage />
+        {/* <PromoContent targetDate={deadline} /> */}
+        {/* <PromoImage /> */}
       </div>
     </motion.section>
   );

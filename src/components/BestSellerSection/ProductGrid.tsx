@@ -1,19 +1,22 @@
 import React from "react";
-import { bestSellers } from "./productData";
+import type { Product } from "../../types/product.types";
 import ProductCard from "./ProductCard";
 
 interface Props {
-  onQuickView: (product: (typeof bestSellers)[number]) => void;
+  products: Product[];
+  onQuickView: (product: Product) => void;
 }
 
-const ProductGrid = ({ onQuickView }: Props) => {
+const ProductGrid = ({ products, onQuickView }: Props) => {
+  if (products.length === 0) return null;
+
   return (
     <div className="columns-1 sm:columns-2 lg:columns-4 gap-6 lg:gap-8">
-      {bestSellers.map((product, i) => (
+      {products.map((product, index) => (
         <ProductCard
           key={product.id}
           product={product}
-          index={i}
+          index={index}
           onQuickView={onQuickView}
         />
       ))}

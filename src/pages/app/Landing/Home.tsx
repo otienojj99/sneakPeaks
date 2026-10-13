@@ -11,6 +11,7 @@ import DealsSection from "../../../components/Deals/DealsSection";
 import BoutiqueExperienceSection from "../../../components/BoutiqueExperience/BoutiqueExperienceSection";
 import CommunityGallerySection from "../../../components/CommunityGallery/CommunityGallerySection";
 import MembershipSection from "../../../components/Membership/MembershipSection";
+import PromoSection from "../../../components/PromoBanner/PromoSection";
 import Footer from "../../../components/Footer/Footer";
 
 const Home = () => {
@@ -22,7 +23,8 @@ const Home = () => {
       <TrustSection />
       <CategoriesSection />
       <NewArrivalsSection />
-      <PromoBanner />
+      {/* <PromoBanner /> */}
+      <PromoSection />
       <BestSellersSection />
       <LifestyleBanner />
       <DealsSection />

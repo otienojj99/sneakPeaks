@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { productService } from '../../api/services/productService';
 import type { ProductVariation } from '../../types/product.types';
 
+
 interface UseProductVariationsReturn {
   variations: ProductVariation[];
   setVariations: React.Dispatch<React.SetStateAction<ProductVariation[]>>;
@@ -25,6 +26,7 @@ export function useProductVariations(): UseProductVariationsReturn {
   const fetchVariations = useCallback(async (productId: number) => {
     setLoading(true);
     setError(null);
+    setVariations([]);
     try {
       const res = await productService.getVariations(productId);
       console.log(`Fetched variations for product ID: ${productId}`, res);

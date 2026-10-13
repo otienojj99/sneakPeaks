@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const HeroBackground = () => {
   return (
-    <div className="absolute overflow-hidden bg-secondary-line">
+    <div className="absolute overflow-hidden bg-[#14151A] inset-0 w-full h-full pointer-events-none">
       {/* base ambient glow, top-right */}
 
       <motion.div

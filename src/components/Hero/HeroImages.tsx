@@ -13,7 +13,7 @@ const HeroImages = ({ slide, badges }: Props) => {
     <div className="relative w-full h-[420px] sm:h-[520px] flex items-center justify-center">
       {/* soft glow beneath the shoe */}
       <motion.div
-        className="absolute bottom-10 w-64 h-16 rounded-full bg-[#CFFF04]/20 blur-2xl"
+        className="absolute bottom-0 w-84 h-86 rounded-full bg-[#CFFF04]/20 blur-2xl"
         initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 1.1 }}
@@ -21,13 +21,13 @@ const HeroImages = ({ slide, badges }: Props) => {
 
       {/* lifestyle mockup card, tucked behind/left of the shoe */}
       <motion.div
-        className="absolute left-0 sm:left-4 top-10 w-40 sm:w-48 rounded-3xl overflow-hidden backdrop-blur-xl bg-white/[0.05] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
+        className="absolute left-0 sm:left-4  w-80 sm:w-48 rounded-3xl  backdrop-blur-xl bg-white/[0.05] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
         initial={{ opacity: 0, x: -30, rotate: -4 }}
         animate={{ opacity: 1, x: 0, rotate: -4 }}
         transition={{ duration: 0.9, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <img
-          src="/assets/lifestyle/heromock.png"
+          src="/assets/lifestyle/fashion-shoes-sneakers.jpg"
           alt="Lifestyle Banner"
           className="w-full h-auto object-cover rounded-lg"
         />
@@ -37,45 +37,33 @@ const HeroImages = ({ slide, badges }: Props) => {
       </motion.div>
 
       {/* main shoe */}
-      <AnimatePresence mode="wait">
+      <motion.div
+        className="relative z-10"
+        animate={{ rotate: slide.shoeRotation }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={{ rotate: slide.shoeRotation + 6 }}
+      >
         <motion.div
-          key={slide.id}
-          className="relative z-10"
-          initial={{
-            opacity: 0,
-            scale: 0.85,
-            rotate: slide.shoeRotation - 10,
-            y: 30,
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-            rotate: slide.shoeRotation,
-            y: 0,
-            transition: { duration: 1, delay: 1.2, ease: [0.22, 1, 0.36, 1] },
-          }}
-          exit={{
-            opacity: 0,
-            scale: 0.9,
-            y: -20,
-            transition: { duration: 0.5 },
-          }}
-          whileHover={{ rotate: slide.shoeRotation + 6 }}
+          animate={{ y: [0, -14, 0] }}
+          transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <motion.div
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="relative">
-              <img
-                src="/images/adidas-hero.png"
-                alt="Premium Adidas Sneaker"
-                className="w-72 sm:w-[420px] h-auto object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
-              />
-            </div>
-          </motion.div>
+          <div className="relative">
+            <img
+              src="/assets/lifestyle/neo-accent.png"
+              alt="Premium Air Jordan Sneaker"
+
+              // className="w-72 sm:w-[420px] h-auto object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
+            />
+          </div>
+          <div className="relative">
+            <img
+              src="/assets/lifestyle/neo-accent.png"
+              alt="Premium Air Jordan Sneaker"
+              className="w-72 sm:w-[420px] h-auto object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
+            />
+          </div>
         </motion.div>
-      </AnimatePresence>
+      </motion.div>
 
       {/* floating badges */}
       {badges.map((b) => (

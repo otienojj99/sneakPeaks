@@ -17,7 +17,7 @@ import type {
 } from "../../types/category.types";
 import { useCategory } from "../../hooks/useCategories";
 import toast from "react-hot-toast";
-import { categories } from "../CategoriesSection/categoryData";
+// import { categories } from "../CategoriesSection/categoryData";
 import { generateSlug } from "../../utils/helpers";
 
 interface CategoryFormModalProps {

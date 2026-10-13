@@ -1,34 +1,69 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import type { BestSellerData } from "./productData";
+import type { Product } from "../../types/product.types";
+import {
+  getBestSellerPresentation,
+  getBadgeForPosition,
+  formatSocialProof,
+} from "./bestSellerPresentation";
 import ProductImage from "./ProductImage";
 import ProductBadge from "./ProductBadge";
 import ProductRating from "./ProductRating";
 import ProductActions from "./ProductActions";
 
 interface Props {
-  product: BestSellerData;
+  product: Product;
   index: number;
-  onQuickView: (product: BestSellerData) => void;
+  onQuickView: (product: Product) => void;
 }
 
 const ProductCard = ({ product, index, onQuickView }: Props) => {
   const [hovered, setHovered] = useState(false);
-  const {
-    name,
-    brand,
-    price,
-    wasPrice,
-    rating,
-    reviewCount,
-    badge,
-    socialProof,
-    colors,
-    accent,
-    rotation,
-    featured,
-    ribbon,
-  } = product;
+
+  const presentedData = useMemo(
+    () => getBestSellerPresentation(product.slug),
+    [product.slug],
+  );
+
+  const { accent, rotation, colors, rating, reviewCount, featured, ribbon } =
+    presentedData;
+
+  // const {
+  //   name,
+  //   brand,
+  //   price,
+  //   wasPrice,
+  //   rating,
+  //   reviewCount,
+  //   badge,
+  //   socialProof,
+  //   colors,
+  //   accent,
+  //   rotation,
+  //   featured,
+  //   ribbon,
+  // } = product;
+
+  // ─── Real API fields ────────────────────────────────────
+  const name = product.name;
+  const brand = product.brand?.name ?? "—";
+  const price = Number(product.selling_price);
+  const wasPrice = product.compare_price
+    ? Number(product.compare_price)
+    : undefined;
+
+  // ─── Badge derived from position (since endpoint is sorted) ─
+  const badge = presentedData.badge ?? getBadgeForPosition(index);
+
+  // ─── Social proof derived from sales_count ───────────────
+  const socialProof = formatSocialProof(product.sales_count);
+
+  // ─── Image ───────────────────────────────────────────────
+  const imageUrl =
+    product.featured_image?.image_url ??
+    product.gallery_images?.[0]?.image_url ??
+    null;
 
   return (
     <motion.div
@@ -70,6 +105,8 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
           rotation={rotation}
           hovered={hovered}
           ribbon={ribbon}
+          image={imageUrl}
+          alt={name}
         />
       </div>
 

@@ -102,7 +102,7 @@ export const productService = {
     return response.data;
   },
 
-  uploadImages: async (productId: number, files: File[]) => {
+  uploadImages: async (productId: number, files: File[],  attributes?: Record<string, string>,) => {
     const formData = new FormData();
 
     formData.append("product_item_id", String(productId));
@@ -110,6 +110,17 @@ export const productService = {
     files.forEach((file) => {
         formData.append("image", file);
     });
+
+
+
+     if (attributes) {
+    Object.entries(attributes).forEach(([key, value]) => {
+      if (value != null && value !== '') {
+        formData.append(`attributes[${key}]`, String(value));
+      }
+    });
+  }
+
 
     const response = await API.post(
         productImagesUrl(productId),
@@ -122,6 +133,28 @@ export const productService = {
     );
 
     return response.data;
+},
+// api/services/productService.ts
+
+uploadImage: async (
+  productId: number,
+  file: File,
+  attributes?: Record<string, string>,
+): Promise<ApiResponse<ProductImage>> => {
+  const formData = new FormData();
+  formData.append('image', file);
+
+  if (attributes) {
+    Object.entries(attributes).forEach(([key, value]) => {
+      if (value != null && value !== '') {
+        formData.append(`attributes[${key}]`, String(value));
+      }
+    });
+  }
+
+   return API.post(`/products/${productId}/images`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
 },
 
   deleteImage: async (productId: number, imageId: number): Promise<ApiResponse<null>> => {

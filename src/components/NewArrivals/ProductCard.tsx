@@ -1,34 +1,47 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import type { ProductData } from "./productData";
+import { getProductPresentation } from "./productData";
 import ProductImage from "./ProductImage";
 import ProductBadges from "./ProductBadges";
 import ProductRating from "./ProductRating";
+import type { Product } from "../../types/product.types";
 import ProductPrice from "./ProductPrice";
 import ProductActions from "./ProductActions";
 
 interface Props {
-  product: ProductData;
+  product: Product;
   index: number;
-  onQuickView: (product: ProductData) => void;
+  onQuickView: (product: Product) => void;
 }
 
 const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
   const [hovered, setHovered] = useState(false);
-  const {
-    name,
-    brand,
-    price,
-    wasPrice,
-    rating,
-    reviewCount,
-    badges,
-    colors,
-    accent,
-    rotation,
-    featured,
-  } = product;
+  const presentation = useMemo(
+    () => getProductPresentation(product.slug),
+    [product.slug],
+  );
+  const { accent, rotation, colors, rating, reviewCount, extraBadges } =
+    presentation;
 
+  // ─── Real data from API ─────────────────────────────────
+  const name = product.name;
+  const brand = product.brand?.name ?? "—";
+  const price = Number(product.selling_price);
+  const wasPrice = product.compare_price
+    ? Number(product.compare_price)
+    : undefined;
+
+  const badges = useMemo(() => {
+    const badgeList: string[] = [];
+    if (product.is_new) badgeList.push("New");
+    if (product.is_featured) badgeList.push("Featured");
+    if (product.is_on_sale) badgeList.push("Sale");
+    if (extraBadges) badgeList.push(...extraBadges);
+    return badgeList;
+  }, [product.is_new, product.is_featured, product.is_on_sale, extraBadges]);
+
+  // `featured` layout boost
+  const featured = product.is_featured;
   return (
     <motion.div
       onMouseEnter={() => setHovered(true)}
@@ -65,7 +78,17 @@ const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
       <div
         className={`flex items-center justify-center ${featured ? "h-52 sm:h-60" : "h-44 sm:h-48"}`}
       >
-        <ProductImage accent={accent} rotation={rotation} hovered={hovered} />
+        <ProductImage
+          accent={accent}
+          rotation={rotation}
+          hovered={hovered}
+          image={
+            product.featured_image?.image_url ??
+            product.gallery_images?.[0]?.image_url ??
+            null
+          }
+          alt={name}
+        />
       </div>
 
       <div className="mt-5 flex flex-col gap-2">

@@ -121,23 +121,36 @@ export interface Supplier {
  */
 export type ProductAttributes = Record<string, string>;
 
+export interface ProductVariationAttributes {
+  color?: string;
+  [key: string]: string | undefined;
+}
+
 export interface ProductVariation {
   id?: number;
   product_item_id: number;
   sku: string;
   name: string;
   size: string;               // extracted from attributes
-  color?: string;  
-  attributes?: ProductAttributes;  // optional, if you need it
+  // color?: string;  
+  attributes?: ProductVariationAttributes | null;  // optional, if you need it
   price_adjustment: number;
   final_price: number;       // calculated as base price + adjustment
   price: number | null;
   stock: number;
-  image_id: number | null;
+  // image_id: number | null;
+  image_id?: number | null;            
   is_active: boolean;
   created_at?: string;
   updated_at?: string;
   deleted_at?: string | null;
+}
+
+export interface ProductImageAttributes {
+  color?: string;
+  view?: 'side' | 'top' | 'back' | 'front' | string;
+  material?: string;
+  [key: string]: string | undefined;
 }
 
 export interface ProductImage {
@@ -159,9 +172,30 @@ export interface ProductImage {
   title: string | null;
   caption: string | null;
 
+   attributes: ProductImageAttributes | null;
+
   is_primary: boolean;
   is_active: boolean;
 
+  created_at: string;
+  updated_at: string;
+}
+
+export type LaunchStatus = 'draft' | 'scheduled' | 'live' | 'archived';
+
+export interface ProductLaunch {
+  id: number;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+  cta_text: string;
+  cta_url: string | null;
+  hero_image: string | null;
+  launches_at: string;
+  ends_at: string | null;
+  status: LaunchStatus;
+  is_live: boolean;
+  product: Product | null;
   created_at: string;
   updated_at: string;
 }

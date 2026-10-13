@@ -1,17 +1,36 @@
-export interface CategoryData {
-  id: string;
-  name: string;
-  subtitle: string;
-  size: "large" | "medium";
-  /** Accent tint used by the placeholder illustration + gradient wash */
+// components/Home/categories/categoryData.ts
+
+export type CategorySize = "large" | "medium";
+
+export interface CategoryPresentation {
   accent: string;
+  size: CategorySize;
 }
 
-export const categories: CategoryData[] = [
-  { id: "men", name: "Men", subtitle: "Urban • Performance", size: "large", accent: "#CFFF04" },
-  { id: "women", name: "Women", subtitle: "Elegant • Everyday", size: "medium", accent: "#FF4526" },
-  { id: "kids", name: "Kids", subtitle: "Play • Comfort", size: "large", accent: "#8B8681" },
-  { id: "sports", name: "Sports", subtitle: "Run • Train • Perform", size: "medium", accent: "#CFFF04" },
-  { id: "casual", name: "Casual", subtitle: "Street • Lifestyle", size: "large", accent: "#FF4526" },
-  { id: "formal", name: "Formal", subtitle: "Office • Business", size: "medium", accent: "#8B8681" },
-];
+/**
+ * Presentation hints keyed by category slug.
+ * - `accent` drives the gradient tint
+ * - `size` drives the card height
+ * These are NOT data — they're layout/styling choices.
+ * Add a new entry here when a new top-level category is added.
+ */
+export const categoryPresentation: Record<string, CategoryPresentation> = {
+  men:      { accent: "#CFFF04", size: "large"  },
+  women:    { accent: "#FF4526", size: "medium" },
+  kids:     { accent: "#8B8681", size: "large"  },
+  sports:   { accent: "#CFFF04", size: "medium" },
+  casual:   { accent: "#FF4526", size: "large"  },
+  formal:   { accent: "#8B8681", size: "medium" },
+};
+
+/** Fallback for categories not in the map */
+export const defaultPresentation: CategoryPresentation = {
+  accent: "#8B8681",
+  size: "medium",
+};
+
+/**
+ * Resolve the presentation for a category — falls back gracefully.
+ */
+export const getCategoryPresentation = (slug: string): CategoryPresentation =>
+  categoryPresentation[slug] ?? defaultPresentation;

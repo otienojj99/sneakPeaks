@@ -1,27 +1,34 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import type { CategoryData } from "./categoryData";
+import { getCategoryPresentation, type CategorySize } from "./categoryData";
+import type { Category } from "../../types/category.types";
 import CategoryImage from "./CategoryImage";
 import CategoryOverlay from "./CategoryOverlay";
 import CategoryButton from "./CategoryButton";
-
+import { useCategory } from "../../hooks/useCategories";
 interface Props {
-  data: CategoryData;
+  data: Category;
   index: number;
 }
 
-const heightClass: Record<CategoryData["size"], string> = {
+const heightClass: Record<CategorySize, string> = {
   large: "h-[420px] sm:h-[480px]",
   medium: "h-[340px] sm:h-[380px]",
 };
 
 const CategoryCard = ({ data, index }: Props) => {
   const [hovered, setHovered] = useState(false);
-  const { name, subtitle, size, accent } = data;
+
+  // take real data from the API but things like accent, size and subtitle are not part of the API response, so we will use the mock data for now
+  const { name, slug, description, image } = data;
+
+  const { size, accent } = getCategoryPresentation(slug);
+
+  const subtitle = description?.trim() || "Explore the collection";
 
   return (
     <motion.a
-      href="#"
+      href={`/shop?category=${slug}`}
       aria-label={`Shop the ${name} collection — ${subtitle}`}
       tabIndex={0}
       onMouseEnter={() => setHovered(true)}
@@ -45,7 +52,12 @@ const CategoryCard = ({ data, index }: Props) => {
           : "0 12px 30px -14px rgba(20,21,26,0.15)",
       }}
     >
-      <CategoryImage accent={accent} hovered={hovered} />
+      <CategoryImage
+        accent={accent}
+        image={data.image}
+        hovered={hovered}
+        alt={data.name}
+      />
       <CategoryOverlay cname={name} subtitle={subtitle} hovered={hovered} />
       <CategoryButton hovered={hovered} label={name} />
     </motion.a>

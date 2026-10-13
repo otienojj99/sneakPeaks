@@ -5,8 +5,20 @@ import PromoCTA from "./PromoCTA";
 
 interface Props {
   targetDate: Date;
+  title: string;
+  subtitle: string;
+  description?: string | null;
+  ctaText?: string;
+  ctaUrl?: string | null;
 }
-const PromoContent: React.FC<Props> = ({ targetDate }) => {
+const PromoContent: React.FC<Props> = ({
+  targetDate,
+  title,
+  subtitle,
+  description,
+  ctaText,
+  ctaUrl,
+}) => {
   return (
     <div className="flex flex-col gap-7 max-w-lg">
       <motion.span
@@ -25,7 +37,7 @@ const PromoContent: React.FC<Props> = ({ targetDate }) => {
         className="font-display leading-[0.95] text-[#F5F3EE]"
         style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}
       >
-        The Biggest Drop
+        {title}
         <br />
         This Season.
       </motion.h2>
@@ -36,10 +48,10 @@ const PromoContent: React.FC<Props> = ({ targetDate }) => {
         transition={{ duration: 0.6, delay: 0.35 }}
         className="text-sm font-semibold tracking-wide uppercase text-[#CFFF04]"
       >
-        Exclusive Launch Pricing — Save Up To 40%
+        {subtitle}
       </motion.p>
 
-      <motion.p
+      {/* <motion.p
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.45 }}
@@ -47,7 +59,18 @@ const PromoContent: React.FC<Props> = ({ targetDate }) => {
       >
         Elevate every step with exclusive styles available for a limited time
         only.
-      </motion.p>
+      </motion.p> */}
+
+      {description && (
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+          className="text-base text-[#8B8681] max-w-md"
+        >
+          {description}
+        </motion.p>
+      )}
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -62,7 +85,7 @@ const PromoContent: React.FC<Props> = ({ targetDate }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.7 }}
       >
-        <PromoCTA />
+        <PromoCTA label={ctaText} href={ctaUrl} />
       </motion.div>
     </div>
   );
