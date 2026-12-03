@@ -1,6 +1,7 @@
 // components/Home/deals/dealPresentation.ts
 
-import type { Discount, DiscountType } from "../../types/product.types";
+// import type { DiscountType } from "../../types/product.types";
+import type { Discount } from "../../types/product.types";
 
 export type DealKind = "discount" | "bogo" | "bundle";
 

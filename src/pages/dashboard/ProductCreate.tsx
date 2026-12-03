@@ -3,7 +3,8 @@ import toast from "react-hot-toast";
 
 import { useCreateProduct } from "../../hooks/products/useProductMutations";
 import ProductForm from "../../components/dashboard/products/ProductForm";
-import type { ProductFormData, ProductUpdateFormData } from "../../types/product.types";
+// import type { ProductUpdateFormData } from "../../types/product.types";
+import type { ProductFormData } from "../../types/product.types";
 
 const CreateProduct = () => {
   const navigate = useNavigate();

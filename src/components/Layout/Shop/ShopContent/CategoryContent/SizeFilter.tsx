@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import type { SizeOption } from "../../../../../types/category.types";
 
 interface Props {

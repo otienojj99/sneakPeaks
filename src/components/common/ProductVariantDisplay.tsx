@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import ProductRating from "./ProductRating"; // from previous answer
+// import ProductRating from "./ProductRating"; // from previous answer
 
 // ---------- Variant Types ----------
 

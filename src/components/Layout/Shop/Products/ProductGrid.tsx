@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+// import React from "react";
+import { useState } from "react";
 import { LayoutGroup } from "framer-motion";
 import type { Product } from "../../../../types/product.types";
 import type {

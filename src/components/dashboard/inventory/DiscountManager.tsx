@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FiPercent, FiCalendar, FiX, FiSave } from "react-icons/fi";
+// import { FiCalendar, FiX } from "react-icons/fi";
+import { FiPercent, FiSave } from "react-icons/fi";
 
 interface DiscountManagerProps {
   currentDiscount?: number;

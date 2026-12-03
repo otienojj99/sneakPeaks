@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import { boutiqueCards, featuredStatement } from "./boutiqueData";
 import BoutiqueCard from "./BoutiqueCard";
 

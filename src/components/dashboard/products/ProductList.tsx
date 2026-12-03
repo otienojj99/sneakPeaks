@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 import type {
   Product,
   ProductFilters,
@@ -12,7 +12,7 @@ import Button from "../../common/Button";
 import Input from "../../common/Input";
 import Select from "../../common/Select";
 import Toggle from "../../common/Toggle";
-import { DiscountFormModal } from "../discounts";
+// import { DiscountFormModal } from "../discounts";
 
 // ─── Props ──────────────────────────────────────────────────────
 

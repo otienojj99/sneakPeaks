@@ -6,8 +6,8 @@ import type {
   BrandFilters,
   BrandUpdateData,
   BrandCreateData,
-  BrandSortField,
-  BrandBulkActionPayload
+  // BrandSortField,
+  // BrandBulkActionPayload
 
 } from '../../types/brand.types'
 import type { ApiResponse, PaginatedResponse } from '../../types/api.types'

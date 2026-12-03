@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import { FiUploadCloud, FiImage, FiTrash2, FiStar } from "react-icons/fi";
+// import { FiTrash2 } from "react-icons/fi";
+import { FiUploadCloud, FiImage, FiStar } from "react-icons/fi";
 
 interface ImageUploaderProps {
   images: string[] | null;

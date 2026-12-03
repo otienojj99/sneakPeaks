@@ -1,7 +1,9 @@
 // components/discounts/DiscountFormFields.tsx
 
-import React, { useState, useMemo, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+// import { useEffect } from "react";
+import React, { useState, useMemo, useRef } from "react";
+// import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { X, ChevronDown, Upload } from "lucide-react";
 

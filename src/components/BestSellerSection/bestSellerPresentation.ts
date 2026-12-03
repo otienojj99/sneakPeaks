@@ -1,6 +1,6 @@
 // components/Home/bestSellers/bestSellerPresentation.ts
 
-import type { Product } from "../../types/product.types";
+// import type { Product } from "../../types/product.types";
 
 export type BadgeType =
   | "Best Seller"

@@ -2,8 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import PromoBackground from "./PromoBackground";
 import PromoDecorations from "./PromoDecorations";
-import PromoContent from "./PromoContent";
-import PromoImage from "./PromoImage";
+// import PromoContent from "./PromoContent";
+// import PromoImage from "./PromoImage";
 
 interface Props {
   targetDate?: Date;

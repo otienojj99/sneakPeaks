@@ -1,7 +1,7 @@
-import React from "react";
+// import React from "react";
 import { motion } from "framer-motion";
 import type { Product } from "../../../../../types/product.types";
-import ProductImage from "../../Products/ProductImage";
+// import ProductImage from "../../Products/ProductImage";
 import LatestArrivalsHeader from "./LatestArrivalsHeader";
 import LatestArrivalsCarousel from "./LatestArrivalsCarousel";
 

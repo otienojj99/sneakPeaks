@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import CommunityBackground from "./CommunityBackground";
 import CommunityGalleryHeader from "./CommunityGalleryHeader";
 import CommunityGrid from "./CommunityGrid";

@@ -53,7 +53,7 @@
 
 // export default HeroBackground;
 
-import React from "react";
+// import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { HeroSlideData } from "./hero.types";
 

@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import ShopHeroBackground from "./ShopHeroBackground";
 import ShopHeroDecorations from "./ShopHeroDecorations";
 import ShopHeroContent from "./ShopHeroContent";

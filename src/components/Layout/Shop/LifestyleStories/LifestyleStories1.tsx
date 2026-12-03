@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import { motion } from "framer-motion";
 import type { LifestyleStory } from "./lifestyleStories";
 import StorySlider from "./StorySlider";

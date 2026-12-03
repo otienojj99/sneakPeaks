@@ -1,7 +1,7 @@
-import React from "react";
+// import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Star } from "lucide-react";
-import type { FloatingCard } from "./hero.types";
+// import type { FloatingCard } from "./hero.types";
 import type { FloatingCardData } from "./types";
 
 const positionClasses: Record<FloatingCardData["position"], string> = {

@@ -1,19 +1,8 @@
 // src/components/dashboard/suppliers/SupplierFormModal.tsx
 
 import { useState, useEffect } from "react";
-import {
-  FiX,
-  FiAlertCircle,
-  FiUser,
-  FiMail,
-  FiPhone,
-  FiMapPin,
-  FiGlobe,
-  FiCreditCard,
-  FiBookOpen,
-  FiStar,
-  FiCheck,
-} from "react-icons/fi";
+// import { FiMail, FiPhone, FiStar, FiCheck } from "react-icons/fi";
+import { FiX, FiAlertCircle, FiUser, FiMapPin, FiGlobe, FiCreditCard, FiBookOpen } from "react-icons/fi";
 import type {
   Supplier,
   SupplierCreateData,

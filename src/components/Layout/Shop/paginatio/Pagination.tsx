@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
-import type { Product } from "../../../../types/product.types";
-import ProductCard from "../Products/ProductCard";
+// import type { Product } from "../../../../types/product.types";
+// import ProductCard from "../Products/ProductCard";
 import PaginationButton from "./PaginationButton";
 import PaginationInfo from "./PaginationInfo";
 

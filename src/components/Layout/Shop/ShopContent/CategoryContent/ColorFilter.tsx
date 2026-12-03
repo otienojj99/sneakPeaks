@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import type { ColorOption } from "../../../../../types/category.types";

@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import type { Product } from "../../types/product.types";
 import ProductCard from "./ProductCard";
 

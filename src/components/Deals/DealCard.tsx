@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+// import React from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { discountPercent } from "./dealsData";
+// import { discountPercent } from "./dealsData";
 // import type { DealData } from "./dealsData";
 import type { Discount } from "../../types/product.types";
 import { getDealPresentation } from "./dealPresentation";
@@ -9,7 +10,7 @@ import DealBadge from "./DealBadge";
 import DealPrice from "./DealPrice";
 import DealActions from "./DealActions";
 import DealCountdown from "./DealCountdown";
-import { pre } from "framer-motion/m";
+// import { pre } from "framer-motion/m";
 
 interface Props {
   deal: Discount;

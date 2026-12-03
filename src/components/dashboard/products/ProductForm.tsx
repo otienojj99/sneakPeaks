@@ -1,32 +1,14 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
-import {
-  FiX,
-  FiUploadCloud,
-  FiImage,
-  FiTrash2,
-  FiChevronDown,
-  FiFolder,
-  FiAlertCircle,
-  FiPlus,
-  FiArrowRight,
-  FiArrowLeft,
-  FiMinus,
-  FiCheck,
-  FiSearch,
-  FiEdit2,
-  FiSave,
-} from "react-icons/fi";
+// import { useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
+// import { FiMinus } from "react-icons/fi";
+import { FiX, FiUploadCloud, FiImage, FiTrash2, FiChevronDown, FiFolder, FiAlertCircle, FiPlus, FiArrowRight, FiArrowLeft, FiCheck, FiSearch, FiEdit2, FiSave } from "react-icons/fi";
 import { useFormik } from "formik";
-import type { Audience } from "../../../constants/audience";
+// import type { Audience } from "../../../constants/audience";
 import * as Yup from "yup";
-import { useProducts } from "../../../hooks/products/useProducts";
+// import { useProducts } from "../../../hooks/products/useProducts";
 import toast from "react-hot-toast";
-import type {
-  Product,
-  ProductFormData,
-  ProductVariation,
-  ProductUpdateFormData,
-} from "../../../types/product.types";
+// import type { ProductVariation } from "../../../types/product.types";
+import type { Product, ProductFormData, ProductUpdateFormData } from "../../../types/product.types";
 import { generateSlug } from "../../../utils/helpers";
 import ProductVariantSection from "./ProductVariants";
 // import ProductImagesSection from "./ProductImagesSection";

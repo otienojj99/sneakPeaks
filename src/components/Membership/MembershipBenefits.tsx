@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Bell, Tag, Sparkles, Lock, Calendar } from "lucide-react";
 import type { LucideIcon } from "lucide-react";

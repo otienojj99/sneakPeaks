@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+// import React from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Logo from "../../Header/Logo";
 import Navigation from "./Navigation";

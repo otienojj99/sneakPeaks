@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import { Star } from "lucide-react";
 import type { Product } from "../../../../types/product.types";
 import ProductPrice from "./ProductPrice";

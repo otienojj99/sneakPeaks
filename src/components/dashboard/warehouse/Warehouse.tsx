@@ -1,32 +1,9 @@
 import { useState } from "react";
-import {
-  FiSearch,
-  FiEdit2,
-  FiTrash2,
-  FiMoreVertical,
-  FiFolder,
-  FiChevronLeft,
-  FiChevronRight,
-  FiImage,
-  FiCheckSquare,
-  FiSquare,
-  FiToggleLeft,
-  FiToggleRight,
-  FiRefreshCw,
-  FiPackage,
-  FiPlus,
-  FiGlobe,
-  FiTag,
-  FiAlertTriangle,
-  FiX,
-} from "react-icons/fi";
+// import { FiImage, FiPlus } from "react-icons/fi";
+import { FiSearch, FiEdit2, FiTrash2, FiMoreVertical, FiFolder, FiChevronLeft, FiChevronRight, FiCheckSquare, FiSquare, FiToggleLeft, FiToggleRight, FiRefreshCw, FiPackage, FiGlobe, FiTag, FiAlertTriangle, FiX } from "react-icons/fi";
 
-import type {
-  Warehouse,
-  WarehouseFilters,
-  WarehouseSortField,
-  SortDirection,
-} from "../../../types/warehouse.types";
+// import type { WarehouseSortField, SortDirection } from "../../../types/warehouse.types";
+import type { Warehouse, WarehouseFilters } from "../../../types/warehouse.types";
 
 interface WarehouseListProps {
   warehouse: Warehouse[];

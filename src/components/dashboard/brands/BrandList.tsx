@@ -1,32 +1,9 @@
 import { useState } from "react";
-import {
-  FiSearch,
-  FiEdit2,
-  FiTrash2,
-  FiMoreVertical,
-  FiFolder,
-  FiChevronLeft,
-  FiChevronRight,
-  FiImage,
-  FiCheckSquare,
-  FiSquare,
-  FiToggleLeft,
-  FiToggleRight,
-  FiRefreshCw,
-  FiPackage,
-  FiPlus,
-  FiGlobe,
-  FiTag,
-  FiAlertTriangle,
-  FiX,
-} from "react-icons/fi";
+// import { FiPlus } from "react-icons/fi";
+import { FiSearch, FiEdit2, FiTrash2, FiMoreVertical, FiFolder, FiChevronLeft, FiChevronRight, FiImage, FiCheckSquare, FiSquare, FiToggleLeft, FiToggleRight, FiRefreshCw, FiPackage, FiGlobe, FiTag, FiAlertTriangle, FiX } from "react-icons/fi";
 
-import type {
-  Brand,
-  BrandFilters,
-  BrandSortField,
-  SortDirection,
-} from "../../../types/brand.types";
+// import type { BrandSortField, SortDirection } from "../../../types/brand.types";
+import type { Brand, BrandFilters } from "../../../types/brand.types";
 
 interface BrandListProps {
   brands: Brand[];

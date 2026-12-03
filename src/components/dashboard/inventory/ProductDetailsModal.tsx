@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { FiX, FiSave, FiEdit2, FiTag, FiInfo } from "react-icons/fi";
+// import { FiTag, FiInfo } from "react-icons/fi";
+import { FiX, FiSave, FiEdit2 } from "react-icons/fi";
 import type { Product } from "../../../types/inventory.types";
 
 interface ProductDetailsModalProps {

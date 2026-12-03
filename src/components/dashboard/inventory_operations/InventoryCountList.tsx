@@ -1,17 +1,6 @@
 import { useState } from "react";
-import {
-  FiSearch,
-  FiEdit2,
-  FiTrash2,
-  FiMoreVertical,
-  FiChevronLeft,
-  FiChevronRight,
-  FiRefreshCw,
-  FiPlus,
-  FiAlertTriangle,
-  FiX,
-  FiEye,
-} from "react-icons/fi";
+// import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiSearch, FiEdit2, FiTrash2, FiMoreVertical, FiRefreshCw, FiPlus, FiAlertTriangle, FiX, FiEye } from "react-icons/fi";
 import type {
   InventoryCount,
   InventoryFilters,

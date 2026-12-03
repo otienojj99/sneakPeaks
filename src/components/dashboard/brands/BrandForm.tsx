@@ -1,18 +1,8 @@
 // src/pages/brands/components/BrandFormModal.tsx
 
 import { useState, useEffect, useRef } from "react";
-import {
-  FiX,
-  FiUploadCloud,
-  FiImage,
-  FiTrash2,
-  FiChevronDown,
-  FiFolder,
-  FiAlertCircle,
-  FiCheck,
-  FiArrowLeft,
-  FiArrowRight,
-} from "react-icons/fi";
+// import { FiChevronDown, FiFolder } from "react-icons/fi";
+import { FiX, FiUploadCloud, FiImage, FiTrash2, FiAlertCircle, FiCheck, FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import type {
   Brand,
   BrandCreateData,

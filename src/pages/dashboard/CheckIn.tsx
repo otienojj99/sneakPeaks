@@ -2,16 +2,11 @@ import { useState } from "react";
 import { Scanner } from "../../components/dashboard/scan/Scanner";
 import { StockUpdateForm } from "../../components/dashboard/inventory/StockUpdateForm";
 import { ProductDetailsModal } from "../../components/dashboard/inventory/ProductDetailsModal";
-import { ImageUploader } from "../../components/dashboard/inventory/ImageUploader";
+// import { ImageUploader } from "../../components/dashboard/inventory/ImageUploader";
 import { DiscountManager } from "../../components/dashboard/inventory/DiscountManager";
 import { useCheckIn } from "../../hooks/inventory/useCheckIn";
-import {
-  FiPackage,
-  FiEdit2,
-  FiInfo,
-  FiDollarSign,
-  FiPercent,
-} from "react-icons/fi";
+// import { FiDollarSign, FiPercent } from "react-icons/fi";
+import { FiPackage, FiEdit2, FiInfo } from "react-icons/fi";
 
 const CheckInPage = () => {
   const {

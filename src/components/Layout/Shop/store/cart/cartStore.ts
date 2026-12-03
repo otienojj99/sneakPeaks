@@ -3,7 +3,8 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { Product } from "../../../../../types/product.types";
-import type { CartStore, CartItem } from "./cartTypes";
+// import type { CartItem } from "./cartTypes";
+import type { CartStore } from "./cartTypes";
 import {
   findCartItem,
   getTotalItemCount,

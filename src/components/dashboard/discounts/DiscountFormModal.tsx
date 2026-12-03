@@ -1,7 +1,9 @@
 // components/discounts/DiscountFormModal.tsx
 
-import React, { useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+// import { useMemo } from "react";
+import React from "react";
+// import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { FormProvider } from "react-hook-form";
 
@@ -9,7 +11,7 @@ import { FormProvider } from "react-hook-form";
 
 import { useDiscountForm } from "../../../hooks/discounts/useDiscountForm";
 import type { DiscountFormValues } from "../../../hooks/discounts/useDiscountForm";
-import { inputClass } from "./DiscountFormFields";
+// import { inputClass } from "./DiscountFormFields";
 import { FormSection } from "./DiscountFormSections";
 import {
   BasicInfoSection,

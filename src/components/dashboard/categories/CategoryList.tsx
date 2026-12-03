@@ -1,24 +1,7 @@
 // src/components/dashboard/categories/CategoryList.tsx
 import { useState } from "react";
-import {
-  FiSearch,
-  FiEdit2,
-  FiTrash2,
-  FiMoreVertical,
-  FiFolder,
-  FiChevronLeft,
-  FiChevronRight,
-  FiImage,
-  FiCheckSquare,
-  FiSquare,
-  FiToggleLeft,
-  FiToggleRight,
-  FiRefreshCw,
-  FiPackage,
-  FiPlus,
-  FiAlertTriangle,
-  FiX,
-} from "react-icons/fi";
+// import { FiPlus } from "react-icons/fi";
+import { FiSearch, FiEdit2, FiTrash2, FiMoreVertical, FiFolder, FiChevronLeft, FiChevronRight, FiImage, FiCheckSquare, FiSquare, FiToggleLeft, FiToggleRight, FiRefreshCw, FiPackage, FiAlertTriangle, FiX } from "react-icons/fi";
 import type { Category, CategoryFilters } from "../../../types/category.types";
 
 interface CategoryListProps {

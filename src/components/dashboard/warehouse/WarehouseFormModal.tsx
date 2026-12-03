@@ -1,14 +1,8 @@
 // src/components/dashboard/warehouses/WarehouseFormModal.tsx
 
 import { useState, useEffect } from "react";
-import {
-  FiX,
-  FiAlertCircle,
-  FiMapPin,
-  FiMail,
-  FiPhone,
-  FiUser,
-} from "react-icons/fi";
+// import { FiMapPin } from "react-icons/fi";
+import { FiX, FiAlertCircle, FiMail, FiPhone, FiUser } from "react-icons/fi";
 import type {
   Warehouse,
   WarehouseCreateData,

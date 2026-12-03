@@ -1,9 +1,5 @@
-import {
-  FiPackage,
-  FiCalendar,
-  FiFileText,
-  FiCheckCircle,
-} from "react-icons/fi";
+// import { FiPackage, FiCalendar, FiFileText } from "react-icons/fi";
+import { FiCheckCircle } from "react-icons/fi";
 
 interface StockUpdateFormProps {
   quantity: number;

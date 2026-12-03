@@ -6,7 +6,7 @@ import type {
   InventoryCountUpdateData,
   InventoryFilters,
 } from '../../types/inventory.types';
-import type { ApiResponse, PaginatedResponse } from '../../types/api.types'
+import type { ApiResponse /*, PaginatedResponse */ } from '../../types/api.types'
 import type { PaginatedApiResponse } from '../../types/supplier.types';
 
 

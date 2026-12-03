@@ -7,8 +7,8 @@ import type {
 } from "../../ProductToolbar/GridSwitcher";
 import ShopContents from "./CategoryContent/ShopContents";
 import Pagination from "../paginatio/Pagination";
-import type { Product } from "../../../../types/product.types";
-import DiscountShowcase from "../Products/DiscountDisplayGrid/DiscountShowcase";
+// import type { Product } from "../../../../types/product.types";
+// import DiscountShowcase from "../Products/DiscountDisplayGrid/DiscountShowcase";
 import type {
   Category,
   ColorOption,

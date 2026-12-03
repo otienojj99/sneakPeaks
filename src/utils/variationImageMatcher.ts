@@ -1,4 +1,4 @@
-import { image, img } from 'framer-motion/client';
+// import { image, img } from 'framer-motion/client';
 import type {ProductImage, ProductVariation} from '../types/product.types';
 import { normalizeHex } from '../components/common/ColorInput';
 

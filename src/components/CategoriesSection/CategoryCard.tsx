@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+// import React from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { getCategoryPresentation, type CategorySize } from "./categoryData";
 import type { Category } from "../../types/category.types";
 import CategoryImage from "./CategoryImage";
 import CategoryOverlay from "./CategoryOverlay";
 import CategoryButton from "./CategoryButton";
-import { useCategory } from "../../hooks/useCategories";
+// import { useCategory } from "../../hooks/useCategories";
 interface Props {
   data: Category;
   index: number;

@@ -33,7 +33,7 @@
 
 // export default Hero;
 
-import React from "react";
+// import React from "react";
 import HeroBackground from "./HeroBackground";
 import HeroContent from "./HeroContent";
 import HeroIndicators from "./HeroIndicators";

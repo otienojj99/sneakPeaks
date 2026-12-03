@@ -1,5 +1,6 @@
 import React, { useRef, useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+// import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { FiX, FiUploadCloud, FiCheck, FiImage } from "react-icons/fi";
 import type { ProductImage } from "../../../types/product.types";
 

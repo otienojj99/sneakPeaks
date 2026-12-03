@@ -1,4 +1,5 @@
-import React, { memo, useState } from "react";
+// import React from "react";
+import { memo, useState } from "react";
 import { motion } from "framer-motion";
 // import type { Product } from "./types";
 import type { Product } from "../../../../types/product.types";

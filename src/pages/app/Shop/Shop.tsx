@@ -1,7 +1,7 @@
 import AnnouncementBar from "../../../components/Layout/AnnouncementBar/AnnouncementBar";
 import ShopHeader from "../../../components/Layout/Header/ShopHeader";
 import Footer from "../../../components/Footer/Footer";
-import ShopHero from "../../../components/Layout/ShopHero/ShopHero";
+// import ShopHero from "../../../components/Layout/ShopHero/ShopHero";
 import CartDrawer from "../../../components/Layout/Shop/CartDtower/CartDrawer";
 import ShopTabs from "../../../components/Layout/ShopTabs/ShopTabs";
 import { AnimatePresence, motion } from "framer-motion";
@@ -11,15 +11,15 @@ import type {
   GridColumns,
   MobileGridColumns,
 } from "../../../components/Layout/ProductToolbar/GridSwitcher";
-import CategoryCollectionBanner from "../../../components/Layout/CategoryCollectionBanner/CategoryCollectionBanner";
+// import CategoryCollectionBanner from "../../../components/Layout/CategoryCollectionBanner/CategoryCollectionBanner";
 import ShopContent from "../../../components/Layout/Shop/ShopContent/ShopContent";
-import ProductGrid from "../../../components/Layout/Shop/Products/ProductGrid";
+// import ProductGrid from "../../../components/Layout/Shop/Products/ProductGrid";
 import { useProducts } from "../../../hooks/products/useProducts";
-import YouMightAlsoLike from "../../../components/Layout/Shop/MightLikeProducts/YouMightAlsoLike";
-import DiscountShowcase from "../../../components/Layout/Shop/Products/DiscountDisplayGrid/DiscountShowcase";
-import LatestArrivals from "../../../components/Layout/Shop/Products/LatestProductsSetion/LatestArrivals";
-import LifestyleStories1 from "../../../components/Layout/Shop/LifestyleStories/LifestyleStories1";
-import { lifestyleStories } from "../../../components/Layout/Shop/LifestyleStories/lifestyleStories";
+// import YouMightAlsoLike from "../../../components/Layout/Shop/MightLikeProducts/YouMightAlsoLike";
+// import DiscountShowcase from "../../../components/Layout/Shop/Products/DiscountDisplayGrid/DiscountShowcase";
+// import LatestArrivals from "../../../components/Layout/Shop/Products/LatestProductsSetion/LatestArrivals";
+// import LifestyleStories1 from "../../../components/Layout/Shop/LifestyleStories/LifestyleStories1";
+// import { lifestyleStories } from "../../../components/Layout/Shop/LifestyleStories/lifestyleStories";
 import { useTabFilters } from "../../../hooks/collections/useTabFilters";
 import type { TabId } from "../../../hooks/collections/useTabFilters";
 import { useCategory } from "../../../hooks/useCategories";

@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from "react";
+// import React from "react";
+import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Product } from "../../../../../types/product.types";

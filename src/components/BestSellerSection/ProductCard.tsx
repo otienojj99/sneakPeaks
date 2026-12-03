@@ -1,6 +1,7 @@
-import React, { useState, useMemo } from "react";
+// import React from "react";
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import type { BestSellerData } from "./productData";
+// import type { BestSellerData } from "./productData";
 import type { Product } from "../../types/product.types";
 import {
   getBestSellerPresentation,

@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+// import React from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+// import { ArrowLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export interface DiscountShowcaseBannerProps {
   eyebrow?: string;

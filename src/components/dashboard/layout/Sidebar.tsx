@@ -1,26 +1,8 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useSidebar } from "../../../hooks/useSidebar";
-import {
-  HiOutlineChevronLeft,
-  HiOutlineChevronDown,
-  HiOutlineChevronRight,
-  HiOutlineCamera,
-  HiOutlineHome,
-  HiOutlineShoppingCart,
-  HiOutlineChartBar,
-  HiOutlineCreditCard,
-  HiOutlineCube,
-  HiOutlineTag,
-  HiOutlineClipboardList,
-  HiOutlineUsers,
-  HiOutlineTruck,
-  HiOutlineChatAlt2,
-  HiOutlineStar,
-  HiOutlineCog,
-  HiOutlineTicket,
-  HiOutlineColorSwatch,
-} from "react-icons/hi";
+// import { HiOutlineChevronRight } from "react-icons/hi";
+import { HiOutlineChevronLeft, HiOutlineChevronDown, HiOutlineCamera, HiOutlineHome, HiOutlineShoppingCart, HiOutlineChartBar, HiOutlineCreditCard, HiOutlineCube, HiOutlineTag, HiOutlineClipboardList, HiOutlineUsers, HiOutlineTruck, HiOutlineChatAlt2, HiOutlineStar, HiOutlineCog, HiOutlineTicket, HiOutlineColorSwatch } from "react-icons/hi";
 
 interface SubItem {
   name: string;
