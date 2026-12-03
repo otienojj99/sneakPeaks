@@ -3,7 +3,9 @@ export const ENDPOINTS = {
   LOGIN: '/login',
   REGISTER: '/register',
   LOGOUT: '/logout',
-  ME: '/users',
+  ME: '/me',
+  USERS: '/users', 
+
 
 
    // ========== Customer Auth (Public/Storefront) ==========
@@ -32,9 +34,7 @@ export const ENDPOINTS = {
 
   // Orders
   ORDERS: '/orders',
-
-  // Users
-  USERS: '/users',
+ 
 
   // Brands
   BRANDS: '/brands',
@@ -74,4 +74,7 @@ export const ENDPOINTS = {
   COLLECTIONS: '/collections',
 
   LAUNCHES: '/launches',
+
+
+  FACETS: '/products/facets',
 }

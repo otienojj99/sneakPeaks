@@ -1,12 +1,13 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import type { ProductFilters } from '../../types/product.types';
 
-type TabId = 
+export type TabId = 
   | 'all' 
   | 'new-arrivals' 
   | 'trending' 
   | 'best-sellers' 
   | 'deals'
+  | 'featured'   
   | 'men'
   | 'women'
   | 'kids'
@@ -33,7 +34,7 @@ const defaultFilters: ProductFilters = {
   sort_by: 'created_at',
   sort_dir: 'desc',
   page: 1,
-  per_page: 15,
+  per_page: 25,
   trashed: null,
   audience: null,
 };
@@ -65,6 +66,11 @@ const tabFilterMap: Record<TabId, Partial<ProductFilters>> = {
     sort_by: 'selling_price',
     sort_dir: 'asc',
   },
+  'featured': {
+    is_featured: true,
+    sort_by: 'created_at',
+    sort_dir: 'desc',
+  },
   'men': {
     audience: ['men'],
   },
@@ -92,10 +98,26 @@ const tabFilterMap: Record<TabId, Partial<ProductFilters>> = {
 
 export const useTabFilters = (initialTab: TabId = 'all') => {
     const [activeTab, setActiveTab] = useState<TabId>(initialTab);
-    const [filters, setFilters] = useState<ProductFilters>(() => ({
-        ...defaultFilters,
-        ...tabFilterMap[initialTab],
-    }));
+    const [overrides, setOverrides] = useState<Partial<ProductFilters>>(
+      () => tabFilterMap[initialTab] || {}
+    )
+
+    useEffect(() => {
+    setActiveTab(initialTab);
+    setOverrides(tabFilterMap[initialTab] ?? {});
+  }, [initialTab]);
+
+    const filters = useMemo<ProductFilters>(
+    () => ({
+      ...defaultFilters,
+      ...overrides,
+      page: 1,
+    }),
+    [overrides],
+  );
+
+    
+    
 
 
     const applyTab = useCallback((tabId: TabId) =>{
@@ -109,25 +131,33 @@ export const useTabFilters = (initialTab: TabId = 'all') => {
     console.log(`📋 Overrides:`, overrides);
     console.log(`📋 New filters:`, newFilters);
 
-    setFilters(newFilters);
+    setOverrides(overrides);
     setActiveTab(tabId);
     }, []);  
 
 
      // ─── Update a single filter (useful for user interactions) ──
 
-      const updateFilter = useCallback((key: keyof ProductFilters, value: any) => {
-    setFilters((prev) => {
-      const updated = { ...prev, [key]: value };
-      console.log(`✏️ updateFilter: ${key} =`, value, updated);
-      return updated;
-    });
-  }, []);
+  //     const updateFilter = useCallback((key: keyof ProductFilters, value: any) => {
+  //   setOverrides((prev) => {
+  //     const updated = { ...prev, [key]: value };
+  //     console.log(`✏️ updateFilter: ${key} =`, value, updated);
+  //     return updated;
+  //   });
+  // }, []);
+
+   const updateFilter = useCallback(
+    <K extends keyof ProductFilters>(key: K, value: ProductFilters[K]) => {
+      setOverrides((prev) => ({ ...prev, [key]: value, page: 1 }));
+    },
+    [],
+  );
 
      // ─── Reset all to default (without tab override) ────────────
 
      const resetToDefault = useCallback(() => {
-        setFilters(defaultFilters);
+        setOverrides({});
+
       }, []);
 
     

@@ -106,11 +106,11 @@ const QuickViewContent: React.FC<ContentProps> = ({
 
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-xl font-bold text-[#14151A]">
-              ${Number(product.selling_price)}
+              KSh {Number(product.selling_price).toLocaleString("en-KE")}
             </span>
             {product.compare_price && (
               <span className="text-sm text-[#8B8681] line-through">
-                ${Number(product.compare_price)}
+                KSh {Number(product.compare_price).toLocaleString("en-KE")}
               </span>
             )}
           </div>

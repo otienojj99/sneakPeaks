@@ -11,13 +11,13 @@ const ProductPrice = ({ product }: Props) => {
     !!product.compare_price && product.compare_price > product.selling_price;
 
   return (
-    <div className="flex items-baseline gap-2">
+    <div className="flex items-baseline gap-2 justfy-center">
       <span className="text-base font-bold text-[#14151A]">
-        ${product.selling_price}
+        Ksh {Number(product.selling_price).toLocaleString("en-KE")}
       </span>
       {showCompare && (
         <span className="text-xs text-[#8B8681] line-through">
-          ${product.compare_price}
+          Ksh {Number(product.compare_price).toLocaleString("en-KE")}
         </span>
       )}
     </div>

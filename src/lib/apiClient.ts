@@ -1,5 +1,15 @@
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000/api';
 
+interface ImportMetaEnv {
+  readonly VITE_API_BASE_URL: string;
+  readonly VITE_ADMIN_PREFIX_PATH: string;
+}
+
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+
 export class ApiError extends Error {
   public status: number
   public body: unknown

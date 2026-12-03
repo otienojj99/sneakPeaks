@@ -18,14 +18,14 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
     const [meta, setMeta] = useState({
     current_page: 1,
     last_page: 1,
-    per_page: 10,
+    per_page: 25,
     total: 0,
   })
 
   // Filters
 
   const [filters, setFilters] = useState<SupplierFilters>(
-    initialFilters || { page: 1, per_page: 10 }
+    initialFilters || { page: 1, per_page: 25 }
   )
 
   const fetchSuppliers = useCallback(async () => {
@@ -242,7 +242,7 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         }, [])
       
         const resetFilters = useCallback(() => {
-          setFilters({ page: 1, per_page: 10 })
+          setFilters({ page: 1, per_page: 25 })
         }, [])
       
         // ========== AUTO FETCH ==========

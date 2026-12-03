@@ -6,7 +6,7 @@ const FooterBottom = () => {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-6 py-8">
       <p className="text-xs text-[#8B8681] text-center sm:text-left">
-        © 2026 Ground.Zero. Crafted with care.
+        © 2026 SNEAKYFY. Crafted with care.
       </p>
 
       <div className="flex items-center gap-2 flex-wrap justify-center">

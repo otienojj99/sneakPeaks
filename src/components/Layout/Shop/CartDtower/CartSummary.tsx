@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { useCartStore } from "../../Shop/store/cart/cartStore";
 import { formatPrice } from "../Products/productHelpers";
 
@@ -9,7 +9,30 @@ interface Props {
 }
 
 const CartSummary = ({ onNavigate }: Props) => {
+  const items = useCartStore((s) => s.items);
   const totalPrice = useCartStore((s) => s.totalPrice());
+  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(
+    /\D/g,
+    "",
+  );
+  const whatsappMessage = encodeURIComponent(
+    [
+      "Hi, I would like to request these items:",
+      ...items.map((item) => {
+        const options = [
+          item.size && `Size: ${item.size}`,
+          item.color && `Color: ${item.color}`,
+        ]
+          .filter(Boolean)
+          .join(", ");
+        const itemDescription = `${item.product.name}${options ? ` (${options})` : ""}`;
+        return `- ${itemDescription} x${item.quantity}: ${formatPrice(
+          item.unitPrice * item.quantity,
+        )}`;
+      }),
+      `Subtotal: ${formatPrice(totalPrice)}`,
+    ].join("\n"),
+  );
 
   return (
     <div className="border-t border-[#E4E0D8] bg-[#F5F3EE] px-6 py-5 flex flex-col gap-4">
@@ -20,11 +43,13 @@ const CartSummary = ({ onNavigate }: Props) => {
         </span>
       </div>
       <p className="text-xs text-[#8B8681] -mt-2">
-        Shipping calculated at checkout
+        Shipping will be confirmed via WhatsApp.
       </p>
 
-      <motion.button
-        onClick={() => onNavigate("/checkout")}
+      <motion.a
+        href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+        target="_blank"
+        rel="noopener noreferrer"
         whileHover={{
           y: -2,
           scale: 1.01,
@@ -33,17 +58,11 @@ const CartSummary = ({ onNavigate }: Props) => {
         whileTap={{ scale: 0.98 }}
         className="w-full flex items-center justify-center gap-2 rounded-full bg-[#CFFF04] px-6 py-3.5 text-sm font-semibold text-[#14151A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2"
       >
-        Proceed to Checkout
-        <ArrowRight size={15} />
-      </motion.button>
+        Request via WhatsApp
+        <MessageCircle size={16} />
+      </motion.a>
 
-      <div className="flex items-center justify-between pt-1">
-        <button
-          onClick={() => onNavigate("/cart")}
-          className="text-sm font-medium text-[#14151A] underline underline-offset-2 hover:text-[#8B8681] transition-colors focus:outline-none"
-        >
-          View Cart
-        </button>
+      <div className="flex justify-center pt-1">
         <button
           onClick={() => onNavigate("/shop")}
           className="text-sm text-[#8B8681] hover:text-[#14151A] transition-colors focus:outline-none"

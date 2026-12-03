@@ -88,9 +88,9 @@ const HeroImages = ({ slide, badges }: Props) => {
         </motion.span>
       ))}
 
-      <AnimatePresence>
+      {/* <AnimatePresence>
         <HeroFloatingCards key={slide.id} cards={slide.floatingCards ?? []} />
-      </AnimatePresence>
+      </AnimatePresence> */}
     </div>
   );
 };

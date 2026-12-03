@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -35,6 +35,60 @@ const ProductQuickView = ({
   const [color, setColor] = useState<string | undefined>(undefined);
   const [size, setSize] = useState<string | undefined>(undefined);
   const [quantity, setQuantity] = useState(1);
+  const productId = product?.id;
+  const isModalOpen = product !== null;
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setColor(undefined);
+    setSize(undefined);
+    setQuantity(1);
+  }, [productId]);
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const root = document.documentElement;
+    const previousBodyStyles = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      paddingRight: body.style.paddingRight,
+    };
+    const previousRootOverflow = root.style.overflow;
+    const scrollbarWidth = Math.max(
+      0,
+      window.innerWidth - root.clientWidth,
+    );
+    const bodyPaddingRight =
+      Number.parseFloat(window.getComputedStyle(body).paddingRight) || 0;
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.paddingRight = `${bodyPaddingRight + scrollbarWidth}px`;
+    root.style.overflow = "hidden";
+
+    return () => {
+      body.style.overflow = previousBodyStyles.overflow;
+      body.style.position = previousBodyStyles.position;
+      body.style.top = previousBodyStyles.top;
+      body.style.left = previousBodyStyles.left;
+      body.style.right = previousBodyStyles.right;
+      body.style.width = previousBodyStyles.width;
+      body.style.paddingRight = previousBodyStyles.paddingRight;
+      root.style.overflow = previousRootOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [isModalOpen, productId]);
 
   if (!product) return null;
 
@@ -72,7 +126,7 @@ const ProductQuickView = ({
             role="dialog"
             aria-modal="true"
             aria-label={`${product.name} quick view`}
-            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#F5F3EE] p-6 sm:p-8 grid sm:grid-cols-2 gap-8"
+            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[28px] bg-[#F5F3EE] p-6 sm:p-8 grid sm:grid-cols-2 gap-8"
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -145,12 +199,13 @@ const ProductQuickView = ({
 
               <div className="flex items-center gap-3">
                 <span className="text-xl font-bold text-[#14151A]">
-                  ${product.selling_price}
+                  Ksh {Number(product.selling_price).toLocaleString("en-KE")}
                 </span>
                 {product.compare_price &&
                   product.compare_price > product.selling_price && (
                     <span className="text-sm text-[#8B8681] line-through">
-                      ${product.compare_price}
+                      Ksh{" "}
+                      {Number(product.compare_price).toLocaleString("en-KE")}
                     </span>
                   )}
                 {typeof product.rating === "number" && (
@@ -270,7 +325,7 @@ const ProductQuickView = ({
               </a>
 
               <a
-                href={`${basePath}/${product.slug}`}
+                // href={`${basePath}/${product.slug}`}
                 className="flex items-center justify-center gap-1.5 text-sm font-medium text-[#14151A] hover:opacity-70 transition-opacity mt-1"
               >
                 View Full Details <ArrowRight size={14} />

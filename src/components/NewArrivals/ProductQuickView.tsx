@@ -1,33 +1,38 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import type { ProductData } from "./productData";
+import type { Product } from "../../types/product.types";
+import { getProductPresentation } from "./productData";
 import ProductImage from "./ProductImage";
 import ProductRating from "./ProductRating";
 import ProductPrice from "./ProductPrice";
 import ProductActions from "./ProductActions";
 
 interface Props {
-  product: ProductData | null;
+  product: Product | null;
   onClose: () => void;
 }
 
 const ProductQuickView: React.FC<Props> = ({ product, onClose }) => {
-  if (!product) return null;
+  const presentation = useMemo(
+    () => (product ? getProductPresentation(product.slug) : null),
+    [product?.slug],
+  );
 
   return (
     <AnimatePresence>
-      <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center p-6"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      >
+      {product && presentation && (
         <motion.div
-          className="absolute inset-0 bg-[#14151A]/60 backdrop-blur-sm"
-          onClick={onClose}
-          aria-hidden="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
         >
+          <motion.div
+            className="absolute inset-0 bg-[#14151A]/60 backdrop-blur-sm"
+            onClick={onClose}
+            aria-hidden="true"
+          />
           <motion.div
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -48,29 +53,39 @@ const ProductQuickView: React.FC<Props> = ({ product, onClose }) => {
             </button>
             <div className="flex justify-center">
               <ProductImage
-                accent={product.accent}
-                rotation={product.rotation}
+                accent={presentation.accent}
+                rotation={presentation.rotation}
                 hovered={false}
+                image={
+                  product.featured_image?.image_url ??
+                  product.gallery_images?.[0]?.image_url ??
+                  null
+                }
+                alt={product.name}
               />
             </div>
 
             <div>
               <p className="text-xs font-medium tracking-wide text-[#8B8681]">
-                {product.brand}
+                {product.brand?.name ?? "—"}
               </p>
               <h3 className="mt-1 font-display text-3xl text-[#14151A]">
                 {product.name}
               </h3>
               <div className="mt-3">
                 <ProductRating
-                  rating={product.rating}
-                  reviewCount={product.reviewCount}
+                  rating={presentation.rating}
+                  reviewCount={presentation.reviewCount}
                 />
               </div>
               <div className="mt-4">
                 <ProductPrice
-                  price={product.price}
-                  wasPrice={product.wasPrice}
+                  price={Number(product.selling_price)}
+                  wasPrice={
+                    product.compare_price
+                      ? Number(product.compare_price)
+                      : undefined
+                  }
                   hovered={false}
                 />
               </div>
@@ -80,7 +95,7 @@ const ProductQuickView: React.FC<Props> = ({ product, onClose }) => {
             </div>
           </motion.div>
         </motion.div>
-      </motion.div>
+      )}
     </AnimatePresence>
   );
 };

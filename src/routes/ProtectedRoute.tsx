@@ -1,23 +1,29 @@
+// src/routes/ProtectedRoute.tsx
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 
-interface ProtectedRouteProps {
+const ADMIN_PREFIX = import.meta.env.VITE_ADMIN_PREFIX_PATH;
+const ADMIN_ROLES = ["super_admin", "admin1", "admin2"];
+
+export default function ProtectedRoute({
+  children,
+}: {
   children: React.ReactNode;
-}
+}) {
+  const { isAuthenticated, user, isLoading } = useAuth();
 
-const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return <LoadingSpinner />;
 
-  if (isLoading) {
-    return <LoadingSpinner />;
+  // Not logged in → go to admin login (secret path)
+  if (!isAuthenticated || !user) {
+    return <Navigate to={`${ADMIN_PREFIX}/login`} replace />;
   }
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" />;
+  // Logged in but not admin → pretend the dashboard doesn't exist
+  if (!ADMIN_ROLES.includes(user.role)) {
+    return <Navigate to="/" replace />; // or <NotFound />
   }
 
   return <>{children}</>;
-};
-
-export default ProtectedRoute;
+}

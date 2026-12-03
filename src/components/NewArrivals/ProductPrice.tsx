@@ -15,10 +15,12 @@ const ProductPrice: React.FC<Props> = ({ price, wasPrice, hovered }) => {
         animate={{ y: hovered ? -2 : 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
       >
-        ${price}
+        KSh {price?.toLocaleString("en-KE")}
       </motion.span>
       {wasPrice && (
-        <span className="text-sm text-[#8B8681] line-through">${wasPrice}</span>
+        <span className="text-sm text-[#8B8681] line-through">
+          KSh {wasPrice.toLocaleString("en-KE")}
+        </span>
       )}
     </div>
   );

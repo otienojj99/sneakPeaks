@@ -93,7 +93,7 @@ const ProductActions = ({
       </motion.div>
 
       {/* Always-visible mobile actions */}
-      <div className="flex sm:hidden items-center gap-2 mt-3">
+      <div className="mt-2 flex sm:hidden items-center gap-2 px-2 pb-2">
         <ActionButtons
           justAdded={justAdded}
           onAddToCart={handleAddToCart}
@@ -120,7 +120,7 @@ function ActionButtons({
         aria-label="Add to cart"
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
-        className="relative flex-1 flex items-center justify-center gap-2 rounded-full bg-[#CFFF04] px-4 py-2.5 text-xs font-semibold text-[#14151A] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2"
+        className="relative flex-1 flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#CFFF04] px-1 py-2.5 text-[10px] font-semibold text-[#14151A] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2 sm:px-4 sm:text-xs"
       >
         <AnimatePresence mode="wait">
           {justAdded ? (

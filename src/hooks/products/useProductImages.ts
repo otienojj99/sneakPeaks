@@ -1,6 +1,9 @@
+// hooks/products/useProductImages.ts
+
 import { useState, useCallback } from 'react';
 import { productService } from '../../api/services/productService';
 import type { ProductImage, ProductImageAttributes } from '../../types/product.types';
+import toast from 'react-hot-toast';
 
 interface UseProductImagesReturn {
   images: ProductImage[];
@@ -8,12 +11,8 @@ interface UseProductImagesReturn {
   uploading: boolean;
   error: string | null;
   fetchImages: (productId: number) => Promise<void>;
-  uploadImages: (productId: number, files: File[], attributes?: ProductImageAttributes,) => Promise<void>;
-  uploadImage: (
-    productId: number,
-    file: File,
-    attributes?: ProductImageAttributes,
-  ) => Promise<ProductImage>;
+  uploadImages: (productId: number, files: File[], attributes?: ProductImageAttributes) => Promise<ProductImage[]>;
+  uploadImage: (productId: number, file: File, attributes?: ProductImageAttributes) => Promise<ProductImage>;
   deleteImage: (productId: number, imageId: number) => Promise<void>;
   setPrimary: (productId: number, imageId: number) => Promise<void>;
   reorderImages: (productId: number, orderedIds: number[]) => Promise<void>;
@@ -31,20 +30,16 @@ export function useProductImages(): UseProductImagesReturn {
     try {
       const res = await productService.getImages(productId);
       if (res.success) {
-        // Normalize different API shapes so `images` is always an array
         let imageData: ProductImage[] = [];
         if (Array.isArray(res.data)) {
           imageData = res.data;
         } else if (Array.isArray((res.data as any)?.data)) {
           imageData = (res.data as any).data;
-        } else if (Array.isArray((res.data as any).images)) {
+        } else if (Array.isArray((res.data as any)?.images)) {
           imageData = (res.data as any).images;
-        } else if (res.data == null) {
-          imageData = [];
         }
         setImages(imageData);
       }
-     
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch images');
     } finally {
@@ -52,60 +47,96 @@ export function useProductImages(): UseProductImagesReturn {
     }
   }, []);
 
-  const uploadImages = useCallback(async (productId: number, files: File[], attributes?: ProductImageAttributes,) => {
-    setUploading(true);
-    setError(null);
-     const created: ProductImage[] = [];
-    try {
-      
-      const res = await productService.uploadImages(productId, files, attributes);
-      if (res.success) {
-        // Normalize response to an array
-        let newImages: ProductImage[] = [];
-        if (Array.isArray(res.data)) {
-          newImages = res.data;
-        } else if (Array.isArray((res.data as any)?.data)) {
-          newImages = (res.data as any).data;
-        } else if (Array.isArray((res.data as any).images)) {
-          newImages = (res.data as any).images;
+  // ─── Single-file upload (unchanged) ────────────────────
+  const uploadImage = useCallback(
+    async (
+      productId: number,
+      file: File,
+      attributes?: ProductImageAttributes,
+    ): Promise<ProductImage> => {
+      setError(null);
+      try {
+        const res = await productService.uploadImage(productId, file, attributes);
+        if (!res.success || !res.data) {
+          throw new Error(res.message || 'Upload failed');
         }
-        setImages((prev) => [...prev, ...newImages]);
+        const created = res.data as ProductImage;
+        setImages((prev) => [...prev, created]);
+        return created;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Upload failed';
+        setError(msg);
+        throw err;
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload failed');
-      throw err;
-    } finally {
-      setUploading(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
-  // hooks/products/useProductImages.ts
+  // ─── Multi-file upload — LOOPS over files ──────────────
+  const uploadImages = useCallback(
+    async (
+      productId: number,
+      files: File[],
+      attributes?: ProductImageAttributes,
+    ): Promise<ProductImage[]> => {
+      if (files.length === 0) return [];
 
-const uploadImage = useCallback(
-  async (
-    productId: number,
-    file: File,
-    attributes?: ProductImageAttributes,
-  ): Promise<ProductImage> => {
-    setUploading(true);
-    setError(null);
-    try {
-      const res = await productService.uploadImage(productId, file, attributes);
-      if (!res.success || !res.data) {
-        throw new Error(res.message || 'Upload failed');
+      setUploading(true);
+      setError(null);
+
+      const created: ProductImage[] = [];
+      const failures: { file: string; message: string }[] = [];
+
+      try {
+        // Upload sequentially — one POST per file
+        // (parallel would work too, but sequential preserves order & is gentler on S3)
+        for (const file of files) {
+          try {
+            const res = await productService.uploadImage(productId, file, attributes);
+            if (res.success && res.data) {
+              const img = res.data as ProductImage;
+              created.push(img);
+              // Live UI update — the user sees each image appear
+              setImages((prev) => [...prev, img]);
+            } else {
+              failures.push({
+                file: file.name,
+                message: res.message || 'Upload failed',
+              });
+            }
+          } catch (err: any) {
+            failures.push({
+              file: file.name,
+              message: err?.message ?? 'Upload failed',
+            });
+          }
+        }
+
+        // Summary toasts
+        if (created.length > 0) {
+          toast.success(
+            created.length === 1
+              ? 'Image uploaded'
+              : `${created.length} images uploaded`,
+          );
+        }
+        if (failures.length > 0) {
+          toast.error(
+            `${failures.length} file(s) failed:\n${failures
+              .map((f) => `• ${f.file}`)
+              .join('\n')}`,
+          );
+          // Store only the failures in `error` so the UI can highlight them if needed
+          setError(failures.map((f) => f.file).join(', '));
+        }
+
+        return created;
+      } finally {
+        setUploading(false);
       }
-      const created = res.data as ProductImage;
-      setImages((prev) => [...prev, created]);
-      return created;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload failed');
-      throw err;
-    } finally {
-      setUploading(false);
-    }
-  },
-  [],
-);
+    },
+    [],
+  );
 
   const deleteImage = useCallback(async (productId: number, imageId: number) => {
     try {
@@ -117,19 +148,21 @@ const uploadImage = useCallback(
     }
   }, []);
 
-  const setPrimary = useCallback(async (productId: number, imageId: number) => {
-    try {
-      await productService.setPrimaryImage(productId, imageId);
-      await fetchImages(productId);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to set primary');
-      throw err;
-    }
-  }, [fetchImages]);
+  const setPrimary = useCallback(
+    async (productId: number, imageId: number) => {
+      try {
+        await productService.setPrimaryImage(productId, imageId);
+        await fetchImages(productId);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to set primary');
+        throw err;
+      }
+    },
+    [fetchImages],
+  );
 
   const reorderImages = useCallback(
     async (productId: number, orderedIds: number[]) => {
-      // Optimistic reorder
       setImages((prev) => {
         const map = new Map(prev.map((img) => [img.id, img]));
         return orderedIds
@@ -143,7 +176,7 @@ const uploadImage = useCallback(
       try {
         await productService.reorderImages(productId, orderedIds);
       } catch {
-        await fetchImages(productId); // Revert to server state
+        await fetchImages(productId);
       }
     },
     [fetchImages],
@@ -156,9 +189,9 @@ const uploadImage = useCallback(
     error,
     fetchImages,
     uploadImages,
+    uploadImage,
     deleteImage,
     setPrimary,
     reorderImages,
-    uploadImage
   };
 }

@@ -1,7 +1,7 @@
-export type Stat = {
-  label: string;
-  value: string;
-};
+// export type Stat = {
+//   label: string;
+//   value: string;
+// };
 export interface FloatingCardData {
   id: string;
   title: string;
@@ -20,16 +20,16 @@ export type FloatingCard = {
   position?: string;
 };
 
-export interface HeroSlideData {
-  id: string;
-  label: string;
-  headlineTop: string;
-  headlineEmphasis: string;
-  description: string;
-  shoeRotation: number;
-  stats: { label: string; value: string }[];
-  floatingCards: FloatingCardData[];
-}
+// export interface HeroSlideData {
+//   id: string;
+//   label: string;
+//   headlineTop: string;
+//   headlineEmphasis: string;
+//   description: string;
+//   shoeRotation: number;
+//   stats: { label: string; value: string }[];
+//   floatingCards: FloatingCardData[];
+// }
 
 export interface HeroStat {
   label: string;
@@ -63,3 +63,19 @@ export type FloatingBadgeData = {
 };
 
 export {};
+
+export interface HeroSlideData {
+  id: string;
+  /** Background photography — drop your own images into these paths. */
+  image: string;
+  imageAlt: string;
+  label: string;
+  headline: string;
+  description: string;
+  shoeRotation: number;
+}
+
+export interface Stat {
+  label: string;
+  value: string;
+}

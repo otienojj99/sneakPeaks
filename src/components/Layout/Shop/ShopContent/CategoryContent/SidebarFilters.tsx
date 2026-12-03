@@ -18,6 +18,8 @@ interface Props {
   sizes: SizeOption[];
   priceBounds?: { min: number; max: number };
   currency?: string;
+  selectedCategoryId?: number;
+  onSelectCategory?: (id: number | undefined) => void;
   /** Called whenever any filter changes, debounced-free — call site can debounce if wiring straight to an API. */
   onChange?: (filters: SidebarFilterChange) => void;
 }
@@ -28,9 +30,19 @@ const SidebarFilters = ({
   sizes,
   priceBounds = { min: 0, max: 20000 },
   currency = "KSh",
+  selectedCategoryId,
+  onSelectCategory,
+
   onChange,
 }: Props) => {
-  const [categoryId, setCategoryId] = useState<number | undefined>(undefined);
+  // const [categoryId, setCategoryId] = useState<number | undefined>(undefined);
+  const [internalCategoryId, setInternalCategoryId] = useState<
+    number | undefined
+  >(undefined);
+  const isCategoryControlled = typeof onSelectCategory === "function";
+  const categoryId = isCategoryControlled
+    ? selectedCategoryId
+    : internalCategoryId;
   const [color, setColor] = useState<string | undefined>(undefined);
   const [size, setSize] = useState<string | undefined>(undefined);
   const [priceRange, setPriceRange] = useState<[number, number]>([
@@ -50,8 +62,12 @@ const SidebarFilters = ({
   };
 
   const handleSelectCategory = (id: number) => {
+    console.log("🎯 SidebarFilters → onSelectCategory called with:", id);
     const next = id === categoryId ? undefined : id;
-    setCategoryId(next);
+    if (!isCategoryControlled) {
+      setInternalCategoryId(next);
+    }
+    onSelectCategory?.(next);
     emit({ category_id: next });
   };
 
@@ -135,7 +151,10 @@ const SidebarFilters = ({
   ]);
 
   const handleClearAll = () => {
-    setCategoryId(undefined);
+    if (!isCategoryControlled) {
+      setInternalCategoryId(undefined);
+    }
+    onSelectCategory?.(undefined);
     setColor(undefined);
     setSize(undefined);
     setPriceRange([priceBounds.min, priceBounds.max]);
@@ -147,6 +166,12 @@ const SidebarFilters = ({
       price_max: priceBounds.max,
     });
   };
+
+  console.log("🎨 SidebarFilters — colors prop:", colors);
+  console.log("🎨 SidebarFilters — colors length:", colors?.length);
+  {
+    console.log("🎨 Rendering ColorFilter with:", colors);
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -174,6 +199,7 @@ const SidebarFilters = ({
         <h3 className="text-xs font-semibold tracking-wide uppercase text-[#8B8681] mb-3">
           Color
         </h3>
+
         <ColorFilter
           options={colors}
           selected={color}

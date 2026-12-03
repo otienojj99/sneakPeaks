@@ -5,9 +5,12 @@ import ShopHero from "../../../components/Layout/ShopHero/ShopHero";
 import CartDrawer from "../../../components/Layout/Shop/CartDtower/CartDrawer";
 import ShopTabs from "../../../components/Layout/ShopTabs/ShopTabs";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import ProductToolbar from "../../../components/Layout/ProductToolbar/ProductToolbar";
-import type { GridColumns } from "../../../components/Layout/ProductToolbar/GridSwitcher";
+import type {
+  GridColumns,
+  MobileGridColumns,
+} from "../../../components/Layout/ProductToolbar/GridSwitcher";
 import CategoryCollectionBanner from "../../../components/Layout/CategoryCollectionBanner/CategoryCollectionBanner";
 import ShopContent from "../../../components/Layout/Shop/ShopContent/ShopContent";
 import ProductGrid from "../../../components/Layout/Shop/Products/ProductGrid";
@@ -18,13 +21,22 @@ import LatestArrivals from "../../../components/Layout/Shop/Products/LatestProdu
 import LifestyleStories1 from "../../../components/Layout/Shop/LifestyleStories/LifestyleStories1";
 import { lifestyleStories } from "../../../components/Layout/Shop/LifestyleStories/lifestyleStories";
 import { useTabFilters } from "../../../hooks/collections/useTabFilters";
+import type { TabId } from "../../../hooks/collections/useTabFilters";
+import { useCategory } from "../../../hooks/useCategories";
+import { useCollection } from "../../../hooks/collections/useCollection";
+import { useProductFacets } from "../../../hooks/products/useProductFacets";
+import type { ColorOption, SizeOption } from "../../../types/category.types";
+import { useSearchParams } from "react-router-dom";
 
 const Shop = () => {
-  const [gridColumns, setGridColumns] = useState<GridColumns>(3);
+  const [gridColumns, setGridColumns] = useState<GridColumns>(2);
+  const [mobileGridColumns, setMobileGridColumns] =
+    useState<MobileGridColumns>(2);
   const [sort, setSort] = useState("Featured");
-  const { activeTab, filters, applyTab, updateFilter } = useTabFilters("all");
+
   // Temporary/products placeholder to fix missing identifier error.
   // Replace with real product data or import as needed.
+
   const {
     products,
     meta,
@@ -43,11 +55,88 @@ const Shop = () => {
     isAllSelected,
     executeBulkAction,
     bulkLoading,
-  } = useProducts(filters);
+  } = useProducts();
+
+  const { facests } = useProductFacets();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = (searchParams.get("filter") ?? "all") as TabId;
+  // const { activeTab, filters, applyTab, updateFilter } =
+  //   useTabFilters(initialTab);
+  // const { activeTab, filters, applyTab, updateFilter } = useTabFilters("all");
+  const { activeTab, filters, applyTab, updateFilter } =
+    useTabFilters(initialTab);
+
+  const sidebarColors: ColorOption[] = useMemo(
+    () =>
+      (facests?.color ?? []).map((rawColor) => ({
+        id: rawColor,
+        label: rawColor.charAt(0).toUpperCase() + rawColor.slice(1),
+        hex: rawColor.startsWith("#") ? rawColor : "#8B8681",
+      })),
+
+    [facests],
+  );
+
+  console.log("🎯 sidebarColors computed:", sidebarColors);
+
+  const sidebarSizes: SizeOption[] = useMemo(
+    () => (facests?.sizes ?? []).map((raw) => ({ id: raw, label: raw })),
+    [facests],
+  );
+
+  const priceBounds = useMemo(
+    () => ({
+      min: facests?.price_range.min ?? 0,
+      max: facests?.price_range.max ?? 100000,
+    }),
+    [facests],
+  );
+
+  const handleSidebarChange = useCallback(
+    (f: any) => {
+      if (f.price_min != null) updateFilter("price_min", f.price_min);
+      if (f.price_max != null) updateFilter("price_max", f.price_max);
+      // color/size not wired to backend yet — displayed but not filtered
+    },
+    [updateFilter],
+  );
 
   useEffect(() => {
     setProductFilters(filters);
   }, [filters, setProductFilters]);
+
+  const { products: dealProducts } = useProducts({
+    is_on_sale: true,
+    per_page: 8,
+    sort_by: "created_at",
+    sort_dir: "desc",
+  });
+
+  const { products: trendingProducts } = useCollection("trending", 8);
+  const { products: latestProducts } = useCollection("new-arrivals", 8);
+
+  const [selectedCategoryId, setSelectedCategoryId] = useState<
+    number | undefined
+  >(undefined);
+
+  const {
+    categoryTree,
+    fetchTree,
+    isLoading: categoriesLoading,
+  } = useCategory();
+
+  useEffect(() => {
+    fetchTree();
+  }, [fetchTree]);
+
+  const handleSelectCategory = useCallback(
+    (id: number | undefined) => {
+      setSelectedCategoryId(id);
+      updateFilter("category_id", id ?? null);
+    },
+    [updateFilter],
+  );
 
   const isSupportedTab =
     activeTab === "all" ||
@@ -64,28 +153,41 @@ const Shop = () => {
 
   const handleTabChange = (id: string) => {
     applyTab(id as any);
+    const next = new URLSearchParams(searchParams);
 
-    console.log("Tab changed:", id);
+    if (id === "all") {
+      next.delete("filter");
+    } else {
+      next.set("filter", id);
+    }
+    setSearchParams(next, { replace: true });
   };
 
   useEffect(() => {
-    console.log(`🔄 Tab changed to: ${activeTab}`);
-    console.log(`📋 Filters applied:`, filters);
-    console.log(`📦 Products count: ${visibleProducts.length}`);
-    if (visibleProducts.length > 0) {
-      console.log(
-        `📌 First 3 product names:`,
-        visibleProducts.slice(0, 3).map((p) => p.name),
-      );
-    } else {
-      console.log(`⚠️ No products found for this tab.`);
-    }
-  }, [activeTab, filters, visibleProducts]);
+    console.group(
+      `🔄 Tab: "${activeTab}" | Category: ${selectedCategoryId ?? "all"}`,
+    );
+    console.log("📋 Filters:", filters);
+    console.log(`📦 Grid products: ${visibleProducts.length}`);
+    console.log(`📦 Deal products: ${dealProducts.length}`);
+    console.log(`📦 Trending products: ${trendingProducts.length}`);
+    console.log(`📦 New products: ${latestProducts.length}`);
+    console.groupEnd();
+  }, [
+    activeTab,
+    selectedCategoryId,
+    filters,
+    visibleProducts,
+    dealProducts,
+    trendingProducts,
+    latestProducts,
+  ]);
+
   return (
     <>
       <AnnouncementBar />
       <ShopHeader />
-      <ShopHero />
+      {/* <ShopHero /> */}
       <ShopTabs onChange={handleTabChange} />
 
       <AnimatePresence mode="wait">
@@ -104,6 +206,8 @@ const Shop = () => {
         productCount={visibleProducts.length}
         gridColumns={gridColumns}
         onGridChange={setGridColumns}
+        mobileGridColumns={mobileGridColumns}
+        onMobileGridChange={setMobileGridColumns}
         sortValue={sort}
         onSortChange={setSort}
         onOpenFilters={() => setFilterDrawerOpen(true)}
@@ -116,6 +220,7 @@ const Shop = () => {
       <ShopContent
         products={visibleProducts}
         columns={gridColumns}
+        mobileColumns={mobileGridColumns}
         currentPage={meta?.current_page ?? 1}
         totalPages={meta?.last_page ?? 1}
         pageSize={meta?.per_page ?? 10}
@@ -125,20 +230,28 @@ const Shop = () => {
         // onAddToCart={onAddToCart}
 
         // basePath="/shop"
+        categories={categoryTree}
+        categoriesLoading={categoriesLoading}
+        selectedCategoryId={selectedCategoryId}
+        onSelectCategory={handleSelectCategory}
+        colors={sidebarColors}
+        sizes={sidebarSizes}
+        priceBounds={priceBounds}
+        onFilterChange={handleSidebarChange}
       />
 
-      <DiscountShowcase
-        products={visibleProducts}
+      {/* <DiscountShowcase
+        products={dealProducts}
         onAddToCart={(product) => console.log("Add to cart:", product)}
         onQuickView={(product) => console.log("Quick view:", product)}
         basePath="/shop"
-      />
-      <YouMightAlsoLike products={visibleProducts} />
-      <LatestArrivals
-        products={visibleProducts}
+      /> */}
+      {/* <YouMightAlsoLike products={trendingProducts} /> */}
+      {/* <LatestArrivals
+        products={latestProducts}
         onAddToCart={(product) => console.log("Add to cart:", product)}
-      />
-      <LifestyleStories1 stories={lifestyleStories} />
+      /> */}
+      {/* <LifestyleStories1 stories={lifestyleStories} /> */}
       <Footer />
     </>
   );

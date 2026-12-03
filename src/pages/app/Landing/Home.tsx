@@ -29,7 +29,7 @@ const Home = () => {
       <LifestyleBanner />
       <DealsSection />
       <BoutiqueExperienceSection />
-      <CommunityGallerySection />
+      {/* <CommunityGallerySection /> */}
       <MembershipSection />
       <Footer />
 

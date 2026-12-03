@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Search } from "lucide-react";
+import SearchBar from "./SearchBar";
 
 const navLinks = ["New Arrivals", "Men", "Women", "Kids", "Sale"];
 
@@ -46,18 +47,9 @@ const MobileMenu: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="absolute left-0 right-0 top-full bg-white border-b border-[#E4E0D8] px-4 py-4 shadow-[0_16px_30px_-10px_rgba(20,21,26,0.15)]"
+            className="absolute left-0 right-0 top-full z-[60] border-b border-[#E4E0D8] bg-white px-4 py-4 shadow-[0_16px_30px_-10px_rgba(20,21,26,0.15)]"
           >
-            <div className="flex items-center gap-2 rounded-full border border-[#E4E0D8] bg-[#F5F3EE] px-4 py-2.5">
-              <Search size={16} className="text-[#8B8681] shrink-0" />
-              <input
-                autoFocus
-                type="search"
-                placeholder="Search sneakers..."
-                aria-label="Search products"
-                className="flex-1 min-w-0 bg-transparent text-sm text-[#14151A] placeholder:text-[#8B8681] focus:outline-none"
-              />
-            </div>
+            <SearchBar isMobile />
           </motion.div>
         )}
       </AnimatePresence>

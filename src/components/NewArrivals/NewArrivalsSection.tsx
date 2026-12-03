@@ -44,7 +44,6 @@ const NewArrivalsSection = () => {
     );
   }
 
-  // ✅ 3. Empty state (optional but recommended)
   if (products.length === 0) {
     return (
       <motion.section

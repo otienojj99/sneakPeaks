@@ -26,24 +26,8 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
     [product.slug],
   );
 
-  const { accent, rotation, colors, rating, reviewCount, featured, ribbon } =
+  const { accent, rotation, colors, rating, reviewCount, ribbon } =
     presentedData;
-
-  // const {
-  //   name,
-  //   brand,
-  //   price,
-  //   wasPrice,
-  //   rating,
-  //   reviewCount,
-  //   badge,
-  //   socialProof,
-  //   colors,
-  //   accent,
-  //   rotation,
-  //   featured,
-  //   ribbon,
-  // } = product;
 
   // ─── Real API fields ────────────────────────────────────
   const name = product.name;
@@ -73,8 +57,10 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
       onBlur={() => setHovered(false)}
       tabIndex={0}
       role="group"
-      aria-label={`${name} by ${brand}, $${price}, ${badge}`}
-      className="mb-6 lg:mb-8 break-inside-avoid rounded-[28px] border border-[#E4E0D8] p-6 flex flex-col outline-none"
+      aria-label={`${name} by ${brand}, KSh ${price.toLocaleString(
+        "en-KE",
+      )}, ${badge}`}
+      className="mb-6 lg:mb-8 break-inside-avoid overflow-hidden rounded-[28px] border border-[#E4E0D8] flex flex-col outline-none"
       style={{
         background:
           "linear-gradient(160deg, rgba(255,255,255,0.9) 0%, rgba(245,243,238,0.7) 100%)",
@@ -95,11 +81,10 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
           : "0 10px 26px -14px rgba(20,21,26,0.1)",
       }}
     >
-      <ProductBadge badge={badge} hovered={hovered} />
-
-      <div
-        className={`flex items-center justify-center ${featured ? "h-56 sm:h-64" : "h-40 sm:h-44"} mt-3`}
-      >
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[28px] bg-[#F5F3EE]">
+        <div className="absolute left-5 top-5 z-10">
+          <ProductBadge badge={badge} hovered={hovered} />
+        </div>
         <ProductImage
           accent={accent}
           rotation={rotation}
@@ -110,7 +95,7 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
         />
       </div>
 
-      <div className="mt-4 flex flex-col gap-2">
+      <div className="flex flex-col gap-2 p-6 sm:p-7">
         <p className="text-xs font-medium text-[#8B8681]">{brand}</p>
         <h3 className="font-display text-lg sm:text-xl text-[#14151A] leading-tight">
           {name}
@@ -122,10 +107,12 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
         />
 
         <div className="flex items-baseline gap-2">
-          <span className="text-lg font-bold text-[#14151A]">${price}</span>
+          <span className="text-lg font-bold text-[#14151A]">
+            KSh {price.toLocaleString("en-KE")}
+          </span>
           {wasPrice && (
             <span className="text-xs text-[#8B8681] line-through">
-              ${wasPrice}
+              KSh {wasPrice.toLocaleString("en-KE")}
             </span>
           )}
         </div>
@@ -143,7 +130,7 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 px-6 pb-6 sm:px-7 sm:pb-7">
         <ProductActions
           revealed={hovered}
           onQuickView={() => onQuickView(product)}

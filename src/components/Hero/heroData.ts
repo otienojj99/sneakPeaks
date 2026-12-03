@@ -1,75 +1,44 @@
-import type { HeroSlideData, FloatingBadgeData } from "./hero.types";
+import type { HeroSlideData } from "./hero.types";
+import sneakfyImage from "../../assets/lifestyle/SNEAKFY.webp";
+import sneakfyImage2 from "../../assets/lifestyle/Sneakyfy-Mens.webp";
+import sneakfyImage3 from "../../assets/lifestyle/Urban-Sneaker-Style-in-the-Garage.webp";
+
 
 export const heroSlides: HeroSlideData[] = [
   {
-    id: "aero-runner",
-    label: "New Collection · FW26",
-    headlineTop: "EVERY STEP",
-    headlineEmphasis: "MAKES A STATEMENT",
-    description:
-      "Premium sneakers engineered for movement, crafted for everyday confidence, designed to make every step unforgettable.",
+    id: "studio",
+    image: sneakfyImage,
+    imageAlt: "Modern sneaker studio with shoes displayed on minimal shelves",
+    label: "New collection",
+    headline: "Every step makes a statement.",
+    description: "Premium sneakers, carefully sourced and curated for the way you move.",
     shoeRotation: -8,
-    stats: [
-      { label: "Customers", value: "50K+" },
-      { label: "Rating", value: "4.9/5" },
-      { label: "Styles", value: "120+" },
-    ],
-    floatingCards: [
-      {
-        id: "card-1",
-        title: "Aero Runner 3",
-        price: 149,
-        rating: 4.9,
-        colors: ["#14151A", "#F5F3EE", "#CFFF04"],
-        position: "top-right",
-      },
-      {
-        id: "card-2",
-        title: "Free Shipping",
-        price: 0,
-        rating: 5,
-        colors: ["#CFFF04"],
-        position: "bottom-left",
-      },
-    ],
   },
   {
-    id: "court-glide",
-    label: "Best Seller · Court Series",
-    headlineTop: "STEP INTO",
-    headlineEmphasis: "THE FUTURE",
-    description:
-      "Reactive foam, engineered outsoles, zero compromise. Built for the ground you run on, worn by the streets you own.",
-    shoeRotation: 6,
-    stats: [
-      { label: "Sold today", value: "1.2K" },
-      { label: "Cushion index", value: "98%" },
-      { label: "Colorways", value: "14" },
-    ],
-    floatingCards: [
-      {
-        id: "card-3",
-        title: "Court Glide Pro",
-        price: 129,
-        rating: 4.8,
-        colors: ["#F5F3EE", "#8B8681"],
-        position: "top-right",
-      },
-      {
-        id: "card-4",
-        title: "Limited Drop",
-        price: 0,
-        rating: 5,
-        colors: ["#FF4526"],
-        position: "bottom-left",
-      },
-    ],
+    id: "street",
+    image: sneakfyImage2,
+    imageAlt: "Streetwear outfit with fresh white sneakers",
+    label: "Street ready",
+    headline: "Built for the city.",
+    description: "Clean lines and everyday comfort, styled for modern street life.",
+    shoeRotation: 0,
   },
-];
-
-export const floatingBadges: FloatingBadgeData[] = [
-  { id: "badge-new", label: "NEW", position: { top: "6%", left: "2%" }, delay: 1.8 },
-  { id: "badge-limited", label: "LIMITED", position: { top: "18%", right: "0%" }, delay: 2.0 },
-  { id: "badge-best", label: "BEST SELLER", position: { bottom: "22%", right: "4%" }, delay: 2.2 },
-  { id: "badge-year", label: "2026", position: { bottom: "6%", left: "8%" }, delay: 2.4 },
+  {
+    id: "performance",
+    image: sneakfyImage3,
+    imageAlt: "Running sneakers in a bright gallery-style store",
+    label: "Performance",
+    headline: "Move without limits.",
+    description: "Engineered cushioning and grip for your fastest, longest days.",
+    shoeRotation: 8,
+  },
+  {
+    id: "classic",
+    image: "/assets/lifestyle/women-Stylish-Shoes.webp",
+    imageAlt: "Classic leather sneakers on a warm-toned display",
+    label: "Timeless",
+    headline: "Classics, considered.",
+    description: "Authentic pairs that never go out of style, picked by people who care.",
+    shoeRotation: 0,
+  },
 ];

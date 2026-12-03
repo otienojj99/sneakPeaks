@@ -50,8 +50,8 @@ const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
       onBlur={() => setHovered(false)}
       tabIndex={0}
       role="group"
-      aria-label={`${name} by ${brand}, $${price}`}
-      className={`relative shrink-0 snap-center rounded-[32px] border border-[#E4E0D8] p-6 sm:p-7 flex flex-col outline-none ${
+      aria-label={`${name} by ${brand}, KSh ${price.toLocaleString("en-KE")}`}
+      className={`relative shrink-0 snap-center overflow-hidden rounded-[32px] border border-[#E4E0D8] flex flex-col outline-none ${
         featured ? "w-[300px] sm:w-[340px]" : "w-[260px] sm:w-[290px]"
       }`}
       style={{
@@ -75,9 +75,7 @@ const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
       }}
     >
       <ProductBadges badges={badges} hovered={hovered} />
-      <div
-        className={`flex items-center justify-center ${featured ? "h-52 sm:h-60" : "h-44 sm:h-48"}`}
-      >
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[32px] bg-[#F5F3EE]">
         <ProductImage
           accent={accent}
           rotation={rotation}
@@ -91,7 +89,7 @@ const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
         />
       </div>
 
-      <div className="mt-5 flex flex-col gap-2">
+      <div className="flex flex-col gap-2 p-6 sm:p-7">
         <p className="text-xs font-medium tracking-wide text-[#8B8681]">
           {brand}
         </p>
@@ -111,7 +109,7 @@ const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
           ))}
         </div>
       </div>
-      <div className="mt-5">
+      <div className="mt-5 px-6 pb-6 sm:px-7 sm:pb-7">
         <ProductActions
           onQuickView={() => onQuickView(product)}
           revealed={hovered}

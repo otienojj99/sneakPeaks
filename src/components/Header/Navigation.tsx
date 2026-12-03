@@ -7,11 +7,11 @@ const links = [
   },
   {
     label: "Collections",
-    href: "#collections",
+    href: "/shop",
   },
   {
     label: "Featured",
-    href: "#featured",
+    href: "/shop?filter=featured",
   },
   {
     label: "About",

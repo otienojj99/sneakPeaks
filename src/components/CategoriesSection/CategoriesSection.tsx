@@ -1,9 +1,16 @@
-import React from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import CategoryBackground from "./CategoryBackground";
 import CategoryGrid from "./CategoryGrid";
+import { useCategory } from "../../hooks/useCategories";
 
 const CategoriesSection = () => {
+  const { categoryTree, fetchTree, isLoading } = useCategory();
+
+  useEffect(() => {
+    fetchTree();
+  }, [fetchTree]);
+
   return (
     <section className="relative w-full overflow-hidden py-24 sm:py-28">
       <CategoryBackground />
@@ -32,7 +39,7 @@ const CategoriesSection = () => {
           </motion.p>
         </div>
 
-        <CategoryGrid />
+        <CategoryGrid categoryTree={categoryTree} isLoading={isLoading} />
       </div>
     </section>
   );

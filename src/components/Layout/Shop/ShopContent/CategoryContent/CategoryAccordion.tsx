@@ -20,41 +20,56 @@ function CategoryRow({
   const hasChildren = !!category.children && category.children.length > 0;
   const isSelected = category.id === selectedCategoryId;
 
-  const handleClick = () => {
-    if (hasChildren) {
-      setExpanded((e) => !e);
-    } else {
-      onSelect(category.id);
-    }
+  // 👇 Clicking the label selects the category (even for parents)
+  const handleSelect = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onSelect(category.id);
+  };
+
+  // 👇 Clicking the chevron toggles expansion (without selecting)
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setExpanded((v) => !v);
   };
 
   return (
     <div>
-      <button
-        onClick={handleClick}
-        aria-expanded={hasChildren ? expanded : undefined}
-        aria-pressed={!hasChildren ? isSelected : undefined}
-        className="w-full flex items-center justify-between gap-2 py-2 text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFFF04] transition-colors hover:text-[#14151A]"
-        style={{
-          paddingLeft: depth * 14,
-          fontSize: depth === 0 ? 14 : 13,
-          fontWeight: depth === 0 ? 500 : 400,
-          color: isSelected ? "#14151A" : depth === 0 ? "#14151A" : "#8B8681",
-        }}
+      <div
+        className="group w-full flex items-center justify-between gap-2 py-2 rounded-lg transition-colors hover:bg-[#F5F3EE]"
+        style={{ paddingLeft: depth * 14 }}
       >
-        <span className={isSelected ? "font-semibold" : ""}>
+        <button
+          type="button"
+          onClick={handleSelect}
+          aria-pressed={isSelected}
+          className="flex-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFFF04] rounded"
+          style={{
+            fontSize: depth === 0 ? 14 : 13,
+            fontWeight: isSelected ? 600 : depth === 0 ? 500 : 400,
+            color: isSelected ? "#14151A" : depth === 0 ? "#14151A" : "#8B8681",
+          }}
+        >
           {category.name}
-        </span>
+        </button>
+
         {hasChildren && (
-          <motion.span
-            animate={{ rotate: expanded ? 90 : 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="text-[#8B8681] shrink-0"
+          <button
+            type="button"
+            onClick={handleToggle}
+            aria-expanded={expanded}
+            aria-label={expanded ? "Collapse" : "Expand"}
+            className="shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFFF04]"
           >
-            <ChevronRight size={14} />
-          </motion.span>
+            <motion.span
+              animate={{ rotate: expanded ? 90 : 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="text-[#8B8681]"
+            >
+              <ChevronRight size={14} />
+            </motion.span>
+          </button>
         )}
-      </button>
+      </div>
 
       {hasChildren && (
         <AnimatePresence initial={false}>
@@ -92,7 +107,7 @@ interface Props {
 }
 
 const CategoryAccordion = ({
-  categories,
+  categories = [],
   selectedCategoryId,
   onSelect,
 }: Props) => {

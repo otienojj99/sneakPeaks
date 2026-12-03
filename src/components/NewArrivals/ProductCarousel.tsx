@@ -1,12 +1,12 @@
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { ProductData } from "./productData";
+import type { Product } from "../../types/product.types";
 import ProductCard from "./ProductCard";
 
 interface Props {
-  products: ProductData[];
-  onQuickView: (product: ProductData) => void;
+  products: Product[];
+  onQuickView: (product: Product) => void;
 }
 
 const ProductCarousel: React.FC<Props> = ({ products, onQuickView }) => {

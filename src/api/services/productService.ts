@@ -211,4 +211,6 @@ uploadImage: async (
 
   return response.data;
 },
+
+getFacets: () : Promise<ApiResponse<{ colors: string[]; sizes: string[]; price_range: { min: number; max: number }}>> =>API.get(`${ENDPOINTS.PRODUCTS}/facets`).then((response) => response.data),
 };

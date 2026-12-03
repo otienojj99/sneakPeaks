@@ -6,7 +6,8 @@ import Home from "../pages/app/Landing/Home";
 import Shop from "../pages/app/Shop/Shop";
 
 // Auth
-import Login from "../pages/auth/Login";
+import Login from "../pages/auth/Auth";          // 👈 customer login
+import AdminLogin from "../pages/admin/AdminLogin"; // 👈 admin login
 
 // Dashboard Pages
 import DashboardHome from "../pages/dashboard/DashboardHome";
@@ -23,19 +24,49 @@ import Scan from "../pages/dashboard/Scan";
 import Checkin from "../pages/dashboard/CheckIn";
 import InventoryCounts from "../pages/dashboard/InventoryCounts";
 import InventoryCountDetail from "../pages/dashboard/InventoryCountDetail";
+import NotFound from "../pages/errors/NotFound";
+
+const ADMIN_PREFIX = import.meta.env.VITE_ADMIN_PREFIX_PATH;
+const ADMIN_ROLES = ["super_admin", "admin1", "admin2"];
 
 const AppRouter = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user, isLoading } = useAuth();
+  const isAdmin = !!user && ADMIN_ROLES.includes(user.role);
+
+  // Avoid flash of wrong page while auth restores
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-sm text-gray-500">
+        Loading…
+      </div>
+    );
+  }
 
   return (
     <Routes>
-      {/* Auth */}
+      {/* ═══ CUSTOMER LOGIN ═══ */}
       <Route
         path="/login"
-        element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" />}
+        element={
+          !isAuthenticated ? <Login /> : <Navigate to="/" replace />
+        }
       />
 
-      {/* Dashboard */}
+      {/* ═══ ADMIN LOGIN — secret route ═══ */}
+      <Route
+        path={`${ADMIN_PREFIX}/login`}
+        element={
+          !isAuthenticated ? (
+            <AdminLogin />
+          ) : isAdmin ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <Navigate to="/" replace />   // logged-in customer → not allowed here
+          )
+        }
+      />
+
+      {/* ═══ DASHBOARD (admin-only) ═══ */}
       <Route
         path="/dashboard"
         element={
@@ -61,11 +92,12 @@ const AppRouter = () => {
         <Route path=":id" element={<InventoryCountDetail />} />
       </Route>
 
+      {/* ═══ STOREFRONT ═══ */}
       <Route path="/" element={<Home />} />
-      <Route path="/Shop" element={<Shop />} />
+      <Route path="/shop" element={<Shop />} />
 
-      {/* Fallback */}
-      <Route path="*" element={<Navigate to="/dashboard" />} />
+      {/* ═══ 404 (single catch-all) ═══ */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

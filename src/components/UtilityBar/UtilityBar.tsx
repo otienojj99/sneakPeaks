@@ -14,7 +14,7 @@ const UtilityBar = () => {
           <span className="opacity-40">|</span>
 
           <a href="#" className="hover:opacity-70">
-            TRACK ORDER
+            CALL: +254 183 821 349
           </a>
         </div>
       </div>

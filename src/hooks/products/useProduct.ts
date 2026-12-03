@@ -20,7 +20,7 @@ export const useProducts1 = (initialFilters?: Partial<ProductFilters>) => {
   const [meta, setMeta] = useState<PaginationMeta>({
     current_page: 1,
     last_page: 1,
-    per_page: 15,
+    per_page: 25,
     total: 0,
     from: 0,
     to: 0,
@@ -30,7 +30,7 @@ export const useProducts1 = (initialFilters?: Partial<ProductFilters>) => {
   const [links, setLinks] = useState<PaginationLinks | null>(null);
   const [filters, setFilters] = useState<ProductFilters>({
     page: 1,
-    per_page: 15,
+    per_page: 25,
     sort_by: 'created_at',
     sort_dir: 'desc',
     ...initialFilters,
@@ -267,7 +267,7 @@ export const useProducts1 = (initialFilters?: Partial<ProductFilters>) => {
   const resetFilters = useCallback(() => {
     setFilters({
       page: 1,
-      per_page: 15,
+      per_page: 25,
       sort_by: 'created_at',
       sort_dir: 'desc',
     });

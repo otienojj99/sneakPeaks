@@ -42,12 +42,12 @@ const ProductCard = ({
 
   return (
     <motion.a
-      href={`${basePath}/${product.slug}`}
+      // href={`${basePath}/${product.slug}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
-      className="group relative flex flex-col rounded-[28px] bg-[#F5F3EE] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2"
+      className="group relative flex w-full flex-col overflow-hidden rounded-[28px] bg-[#F5F3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2"
       layout
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}

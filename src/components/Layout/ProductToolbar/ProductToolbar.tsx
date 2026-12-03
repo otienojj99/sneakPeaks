@@ -4,7 +4,7 @@ import ProductCount from "./ProductCount";
 import FilterButton from "./FilterButton";
 import SortDropdown from "./SortDropdown";
 import GridSwitcher from "./GridSwitcher";
-import type { GridColumns } from "./GridSwitcher";
+import type { GridColumns, MobileGridColumns } from "./GridSwitcher";
 
 interface Props {
   productCount?: number;
@@ -14,6 +14,8 @@ interface Props {
   onSortChange?: (value: string) => void;
   gridColumns?: GridColumns;
   onGridChange?: (columns: GridColumns) => void;
+  mobileGridColumns?: MobileGridColumns;
+  onMobileGridChange?: (columns: MobileGridColumns) => void;
 }
 
 const ProductToolbar = ({
@@ -22,11 +24,15 @@ const ProductToolbar = ({
   onOpenFilters,
   sortValue = "Featured",
   onSortChange,
-  gridColumns = 3,
+  gridColumns = 2,
   onGridChange,
+  mobileGridColumns = 2,
+  onMobileGridChange,
 }: Props) => {
   const [internalSort, setInternalSort] = useState(sortValue);
   const [internalGrid, setInternalGrid] = useState<GridColumns>(gridColumns);
+  const [internalMobileGrid, setInternalMobileGrid] =
+    useState<MobileGridColumns>(mobileGridColumns);
 
   const handleSortChange = (value: string) => {
     setInternalSort(value);
@@ -36,6 +42,11 @@ const ProductToolbar = ({
   const handleGridChange = (cols: GridColumns) => {
     setInternalGrid(cols);
     onGridChange?.(cols);
+  };
+
+  const handleMobileGridChange = (cols: MobileGridColumns) => {
+    setInternalMobileGrid(cols);
+    onMobileGridChange?.(cols);
   };
 
   return (
@@ -63,7 +74,12 @@ const ProductToolbar = ({
           <div className="sm:hidden">
             <ProductCount count={productCount} />
           </div>
-          <GridSwitcher value={internalGrid} onChange={handleGridChange} />
+          <GridSwitcher
+            value={internalGrid}
+            onChange={handleGridChange}
+            mobileValue={internalMobileGrid}
+            onMobileChange={handleMobileGridChange}
+          />
         </div>
       </div>
     </motion.div>

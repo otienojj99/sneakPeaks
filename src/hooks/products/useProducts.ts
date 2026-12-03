@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { productService } from '../../api/services/productService';
 import type {
   Product,
@@ -39,7 +39,7 @@ interface UseProductsReturn {
 
 const DEFAULT_FILTERS: ProductFilters = {
   page: 1,
-  per_page: 15,
+  per_page: 25,
   sort_by: 'created_at',
   sort_dir: 'desc',
 };
@@ -60,6 +60,12 @@ export function useProducts(initialFilters?: Partial<ProductFilters>): UseProduc
   const [bulkLoading, setBulkLoading] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
+
+
+  const filtersKey = useMemo(
+  () => JSON.stringify(filters),
+  [filters],   // only changes when the object content changes
+);
 
    // ─── Fetch ─────────────────────────────────────
 
@@ -90,7 +96,7 @@ export function useProducts(initialFilters?: Partial<ProductFilters>): UseProduc
     }finally{
         if(!controller.signal.aborted) setLoading(false);
     }
-  }, [filters])
+  }, [filtersKey])
 
   useEffect(() => {
     fetchProducts();
