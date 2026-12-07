@@ -33,7 +33,7 @@ const colClass: Record<GridColumns, string> = {
 
 const mobileColClass: Record<MobileGridColumns, string> = {
   1: "grid-cols-1",
-  2: "grid-cols-1 min-[380px]:grid-cols-2",
+  2: "grid-cols-2",
 };
 
 const ProductGrid = ({
