@@ -38,30 +38,22 @@ export const productService = {
 
   getById: async (id: number | string): Promise<ApiResponse<Product>> => {
 
-    console.log(`Fetching product with ID: ${id}`);
+    // console.log(`Fetching product with ID: ${id}`);
     const response = await API.get(productUrl(id));
 
-    console.log('Raw API response for getById:', response);
-    console.log('Response data for getById:', response.data.data);
+    // console.log('Raw API response for getById:', response);
+    // console.log('Response data for getById:', response.data.data);
     return response.data;
   },
 
   create: async (data: ProductFormData): Promise<ApiResponse<Product>> => {
-    console.log("📤 Creating product with data", {
-      name: data.name,
-      sku: data.sku,
-      sellingPrice: data.selling_price,
-    });
+    // console.log("📤 Creating product with data", {       name: data.name,       sku: data.sku,       sellingPrice: data.selling_price,     });
     const response = await API.post(ENDPOINTS.PRODUCTS, data);
     return response.data;
   },
 
   update: async (id: number, data: ProductUpdateFormData): Promise<ApiResponse<Product>> => {
-    console.log("📝 Updating product", {
-      productId: id,
-      name: data.name,
-      sku: data.sku,
-    });
+    // console.log("📝 Updating product", {       productId: id,       name: data.name,       sku: data.sku,     });
     const response = await API.put(`${ENDPOINTS.PRODUCTS}/${id}`, data);
     return response.data;
   },
@@ -95,10 +87,10 @@ export const productService = {
 
   // ========== Images ==========
   getImages: async (productId: number): Promise<ApiResponse<ProductImage[]>> => {
-    console.log(`Fetching images for product ID: ${productId}`);
+    // console.log(`Fetching images for product ID: ${productId}`);
     const response = await API.get(productImagesUrl(productId));
-    console.log('Raw API response for getImages 🔥:', response);
-    console.log('Response data for getImages 🔥🔥:', response.data.data);
+    // console.log('Raw API response for getImages 🔥:', response);
+    // console.log('Response data for getImages 🔥🔥:', response.data.data);
     return response.data;
   },
 
@@ -174,23 +166,23 @@ uploadImage: async (
 
   // ========== Variations ==========
   getVariations: async (productId: number): Promise<ApiResponse<ProductVariation[]>> => {
-    console.log(`Fetching variations for product ID: ${productId}`);
+    // console.log(`Fetching variations for product ID: ${productId}`);
     const response = await API.get(productVariationsUrl(productId));
-    console.log('Raw API response for getVariations 🔥:', response);
+    // console.log('Raw API response for getVariations 🔥:', response);
     return response.data;
   },
 
   createVariation: async (productId: number, data: Omit<ProductVariation, 'id'>): Promise<ApiResponse<ProductVariation>> => {
-    console.log(`Creating variation for product ID: ${productId}`);
+    // console.log(`Creating variation for product ID: ${productId}`);
     const response = await API.post(productVariationsUrl(productId), data);
-    console.log('Raw API response for createVariation 🔥:', response);
+    // console.log('Raw API response for createVariation 🔥:', response);
     return response.data;
   },
 
   updateVariation: async (productId: number, variationId: number, data: Partial<ProductVariation>): Promise<ApiResponse<ProductVariation>> => {
-    console.log(`Updating variation for product ID: ${productId}`);
+    // console.log(`Updating variation for product ID: ${productId}`);
     const response = await API.put(productVariationUrl(productId, variationId), data);
-    console.log('Raw API response for updateVariation 🔥:', response);
+    // console.log('Raw API response for updateVariation 🔥:', response);
     return response.data;
   },
 
@@ -199,11 +191,7 @@ uploadImage: async (
   variationId: number
 ): Promise<ApiResponse<null>> => {
 
-  console.log("DELETE DEBUG", {
-    productId,
-    variationId,
-    url: productVariationUrl(productId, variationId),
-  });
+  // console.log("DELETE DEBUG", {     productId,     variationId,     url: productVariationUrl(productId, variationId),   });
 
   const response = await API.delete(
     productVariationUrl(productId, variationId)

@@ -36,7 +36,7 @@ export const buildFormData = (
 
   if (data.image instanceof File) {
     formData.append('image', data.image)
-    console.log(data.image instanceof File) // should be true
+    // console.log(data.image instanceof File) // should be true
   }
 
   return formData

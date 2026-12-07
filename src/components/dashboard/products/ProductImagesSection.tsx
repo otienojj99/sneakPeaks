@@ -30,59 +30,36 @@ const ProductImagesSection: React.FC<ProductImagesSectionProps> = ({
   const [deleteTarget, setDeleteTarget] = useState<number | null>(null);
 
   useEffect(() => {
-    console.log("🖼️ ProductImagesSection mounted/updated", {
-      productId,
-      imagesCount: images.length,
-      loading,
-      uploading,
-      error,
-    });
+    // console.log("🖼️ ProductImagesSection mounted/updated", {       productId,       imagesCount: images.length,       loading,       uploading,       error,     });
     fetchImages(productId);
   }, [productId, fetchImages]);
 
   const handleFilesSelected = async (files: File[]) => {
-    console.log("📤 handleFilesSelected called", {
-      productId,
-      filesCount: files.length,
-      fileNames: files.map((f) => f.name),
-    });
+    // console.log("📤 handleFilesSelected called", {       productId,       filesCount: files.length,       fileNames: files.map((f) => f.name),     });
     try {
       await uploadImages(productId, files);
-      console.log("✅ Upload completed", { productId });
+      // console.log("✅ Upload completed", { productId });
       // TODO: toast("Images uploaded!")
     } catch (err) {
-      console.log("❌ Upload failed", { productId, error: err });
+      // console.log("❌ Upload failed", { productId, error: err });
       // error shown via hook
     }
   };
 
   const handleRemoveExisting = (imageId: number) => {
-    console.log("🗑️ handleRemoveExisting called", {
-      productId,
-      imageId,
-    });
+    // console.log("🗑️ handleRemoveExisting called", {       productId,       imageId,     });
     setDeleteTarget(imageId);
   };
 
   const confirmDelete = async () => {
-    console.log("🗑️ confirmDelete called", {
-      productId,
-      deleteTarget,
-    });
+    // console.log("🗑️ confirmDelete called", {       productId,       deleteTarget,     });
     if (deleteTarget) {
       try {
         await deleteImage(productId, deleteTarget);
-        console.log("✅ Delete completed", {
-          productId,
-          deletedImageId: deleteTarget,
-        });
+        // console.log("✅ Delete completed", {           productId,           deletedImageId: deleteTarget,         });
         // TODO: toast("Image deleted")
       } catch (err) {
-        console.log("❌ Delete failed", {
-          productId,
-          imageId: deleteTarget,
-          error: err,
-        });
+        // console.log("❌ Delete failed", {           productId,           imageId: deleteTarget,           error: err,         });
       } finally {
         setDeleteTarget(null);
       }
@@ -90,22 +67,12 @@ const ProductImagesSection: React.FC<ProductImagesSectionProps> = ({
   };
 
   const handleSetPrimary = async (imageId: number) => {
-    console.log("⭐ handleSetPrimary called", {
-      productId,
-      imageId,
-    });
+    // console.log("⭐ handleSetPrimary called", {       productId,       imageId,     });
     try {
       await setPrimary(productId, imageId);
-      console.log("✅ Set primary completed", {
-        productId,
-        primaryImageId: imageId,
-      });
+      // console.log("✅ Set primary completed", {         productId,         primaryImageId: imageId,       });
     } catch (err) {
-      console.log("❌ Set primary failed", {
-        productId,
-        imageId,
-        error: err,
-      });
+      // console.log("❌ Set primary failed", {         productId,         imageId,         error: err,       });
       // handled
     }
   };
@@ -131,10 +98,10 @@ const ProductImagesSection: React.FC<ProductImagesSectionProps> = ({
 
       {error && (
         <>
-          {console.log("❌ Error state in ProductImagesSection", {
+          {null /* console.log("❌ Error state in ProductImagesSection", {
             error,
             productId,
-          })}
+          }) */}
           <div className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">
             {error}
           </div>
@@ -143,19 +110,19 @@ const ProductImagesSection: React.FC<ProductImagesSectionProps> = ({
 
       {loading ? (
         <>
-          {console.log("⏳ Loading state in ProductImagesSection", {
+          {null /* console.log("⏳ Loading state in ProductImagesSection", {
             productId,
-          })}
+          }) */}
           <div className="flex justify-center py-8">
             <div className="animate-spin h-6 w-6 border-2 border-indigo-600 border-t-transparent rounded-full" />
           </div>
         </>
       ) : (
         <>
-          {console.log("✅ Loaded state in ProductImagesSection", {
+          {null /* console.log("✅ Loaded state in ProductImagesSection", {
             productId,
             imagesCount: images.length,
-          })}
+          }) */}
           <ImageUpload
             existingImages={
               Array.isArray(images)

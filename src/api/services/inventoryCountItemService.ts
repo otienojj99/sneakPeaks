@@ -25,7 +25,7 @@ export const inventoryCountItemService = {
 
   createItem: async (data: InventoryCountItemCreateData): Promise<ApiResponse<InventoryCountItem>> => {
     const response = await API.post(ENDPOINTS.INVENTORY_COUNT_ITEMS, data);
-    console.log('createItem response:', response);
+    // console.log('createItem response:', response);
     return response.data;
   },
 

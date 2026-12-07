@@ -57,7 +57,7 @@ const ProductGrid = ({
   return (
     <LayoutGroup>
       <div
-        className={`grid ${mobileColClass[mobileColumns]} ${colClass[columns]} gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:gap-8`}
+        className={`grid ${mobileColClass[mobileColumns]} ${colClass[columns]} gap-x-1 gap-y-1 sm:gap-x-6 sm:gap-y-10 lg:gap-8`}
         role={isLoading ? "status" : undefined}
         aria-label={isLoading ? "Loading products" : undefined}
       >
@@ -81,7 +81,6 @@ const ProductGrid = ({
                 key={product.id}
                 product={product}
                 index={i}
-                basePath={basePath}
                 onAddToCart={(product) => addItem(product, 1)}
                 onQuickView={setQuickViewProduct}
               />

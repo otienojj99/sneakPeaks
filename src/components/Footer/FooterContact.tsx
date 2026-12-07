@@ -29,8 +29,8 @@ const FooterContact = () => {
         <a href="tel:+254700000000" className="flex items-center gap-3 hover:text-[#F5F3EE] transition-colors focus:outline-none">
           <Phone size={15} className="shrink-0" /> +254 700 000 000
         </a>
-        <a href="mailto:hello@groundzero.com" className="flex items-center gap-3 hover:text-[#F5F3EE] transition-colors focus:outline-none">
-          <Mail size={15} className="shrink-0" /> hello@groundzero.com
+        <a href="mailto:info@sneakyfy.com" className="flex items-center gap-3 hover:text-[#F5F3EE] transition-colors focus:outline-none">
+          <Mail size={15} className="shrink-0" /> info@sneakyfy.com
         </a>
         <span className="flex items-center gap-3">
           <Clock size={15} className="shrink-0" /> Mon–Sat, 9am–7pm

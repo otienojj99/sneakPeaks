@@ -16,12 +16,7 @@ const InventoryCountDetail = () => {
   const navigate = useNavigate();
   const countId = Number(id);
 
-  console.log(
-    "InventoryCountDetail page - id from params:",
-    id,
-    "countId:",
-    countId,
-  );
+  // console.log(     "InventoryCountDetail page - id from params:",     id,     "countId:",     countId,   );
 
   const {
     count,
@@ -37,7 +32,7 @@ const InventoryCountDetail = () => {
     adjustItem,
   } = useInventoryCount(countId);
 
-  console.log("useInventoryCount hook result:", { count, items, loading });
+  // console.log("useInventoryCount hook result:", { count, items, loading });
 
   const [itemModalOpen, setItemModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<InventoryCountItem | null>(

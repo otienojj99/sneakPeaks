@@ -65,9 +65,9 @@ const warehouseService = {
     data:WarehouseCreateData
    ): Promise<ApiResponse<Warehouse>> => {
     const formData = buildWarehouseFormDataBuilder(data)
-    console.log("FormData:", formData)
+    // console.log("FormData:", formData)
     for (let pair of formData.entries()) {
-  console.log(pair[0], pair[1])
+  // console.log(pair[0], pair[1])
 }
     const response = await API.post(
   ENDPOINTS.WAREHOUSE,

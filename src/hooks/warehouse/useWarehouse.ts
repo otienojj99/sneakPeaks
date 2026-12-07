@@ -36,7 +36,7 @@ export const useWarehouse = (initialFilters?: WarehouseFilters) => {
 
     try{
         const response = await warehouseService.getAll(filters)
-        console.log("API response:", response)
+        // console.log("API response:", response)
         // setCategories(Array.isArray(response.data) ? response.data : [])
         setWarehouse(response.data.data)
 
@@ -75,7 +75,7 @@ export const useWarehouse = (initialFilters?: WarehouseFilters) => {
     async (data: WarehouseCreateData): Promise<Warehouse | null> => {
       setIsLoading(true)
       try {
-        console.log("Creating Warehouse with data:", data)
+        // console.log("Creating Warehouse with data:", data)
         const payload = {
         ...data
       }
@@ -84,9 +84,9 @@ export const useWarehouse = (initialFilters?: WarehouseFilters) => {
         await fetchWarehouses() // Refresh list
         return response.data
       } catch (err: any) {
-         console.log("❌ FULL ERROR:", err)
-         console.log("❌ RESPONSE:", err.response)
-         console.log("❌ BODY:", err.body)
+         // console.log("❌ FULL ERROR:", err)
+         // console.log("❌ RESPONSE:", err.response)
+         // console.log("❌ BODY:", err.body)
          const apiPayload = err.body ?? err.response?.data
          const message =
            apiPayload && typeof apiPayload === 'object'

@@ -34,7 +34,7 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
 
     try{
         const response = await supplierService.getAll(filters)
-        console.log("API response:", response)
+        // console.log("API response:", response)
         setSupplier(response.data.data)
         setMeta(response.data.meta ?? { current_page: 1, last_page: 1, per_page: 10, total: 0 })
     } catch (err: any) {
@@ -78,9 +78,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         return response.data
 
     }catch(err: any){
-       console.log("❌ FULL ERROR:", err)
-         console.log("❌ RESPONSE:", err.response)
-         console.log("❌ BODY:", err.body)
+       // console.log("❌ FULL ERROR:", err)
+         // console.log("❌ RESPONSE:", err.response)
+         // console.log("❌ BODY:", err.body)
         const message = err.response?.data?.message || 'Failed to create supplier'
         setError(message)
         toast.error(message)
@@ -101,9 +101,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         await fetchSuppliers() // Refresh list after update
         return response.data
     }catch(err: any){
-          console.log("❌ FULL ERROR:", err)
-          console.log("❌ RESPONSE:", err.response)
-          console.log("❌ BODY:", err.body)
+          // console.log("❌ FULL ERROR:", err)
+          // console.log("❌ RESPONSE:", err.response)
+          // console.log("❌ BODY:", err.body)
       const apiPayload = err.body ?? err.response?.data
         const message =
           apiPayload && typeof apiPayload === 'object'
@@ -128,9 +128,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
       await fetchSuppliers() // Refresh list after deletion
       return true
     }catch(err: any){
-        console.log("❌ FULL ERROR:", err)
-          console.log("❌ RESPONSE:", err.response)
-          console.log("❌ BODY:", err.body)
+        // console.log("❌ FULL ERROR:", err)
+          // console.log("❌ RESPONSE:", err.response)
+          // console.log("❌ BODY:", err.body)
       const message = err.body ?? err.response?.data ? (err.body?.message || err.response?.data?.message || 'Failed to delete supplier') : err.message || 'Failed to delete supplier'
       setError(message)
       toast.error(message)
@@ -151,9 +151,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         await fetchSuppliers() // Refresh list after restoration
         return true
     }catch(err: any){
-        console.log("❌ FULL ERROR:", err)
-          console.log("❌ RESPONSE:", err.response)
-          console.log("❌ BODY:", err.body)
+        // console.log("❌ FULL ERROR:", err)
+          // console.log("❌ RESPONSE:", err.response)
+          // console.log("❌ BODY:", err.body)
       const message = err.body ?? err.response?.data ? (err.body?.message || err.response?.data?.message || 'Failed to restore supplier') : err.message || 'Failed to restore supplier'
       setError(message)
       toast.error(message)
@@ -173,9 +173,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         await fetchSuppliers() // Refresh list after force deletion
         return true
     }catch(err: any){
-        console.log("❌ FULL ERROR:", err)
-          console.log("❌ RESPONSE:", err.response)
-          console.log("❌ BODY:", err.body)
+        // console.log("❌ FULL ERROR:", err)
+          // console.log("❌ RESPONSE:", err.response)
+          // console.log("❌ BODY:", err.body)
       const message = err.body ?? err.response?.data ? (err.body?.message || err.response?.data?.message || 'Failed to force delete supplier') : err.message || 'Failed to force delete supplier'
       setError(message)
       toast.error(message)
@@ -195,9 +195,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         await fetchSuppliers() // Refresh list after bulk deletion
         return true
     }catch(err: any){
-        console.log("❌ FULL ERROR:", err)
-          console.log("❌ RESPONSE:", err.response)
-          console.log("❌ BODY:", err.body)
+        // console.log("❌ FULL ERROR:", err)
+          // console.log("❌ RESPONSE:", err.response)
+          // console.log("❌ BODY:", err.body)
       const message = err.body ?? err.response?.data ? (err.body?.message || err.response?.data?.message || 'Failed to delete suppliers') : err.message || 'Failed to delete suppliers'
       setError(message)
       toast.error(message)
@@ -215,9 +215,9 @@ export const useSupplier = (initialFilters?: SupplierFilters) => {
         await fetchSuppliers() // Refresh list after bulk update
         return true
     }catch(err: any){
-        console.log("❌ FULL ERROR:", err)
-          console.log("❌ RESPONSE:", err.response)
-          console.log("❌ BODY:", err.body)
+        // console.log("❌ FULL ERROR:", err)
+          // console.log("❌ RESPONSE:", err.response)
+          // console.log("❌ BODY:", err.body)
       const message = err.body ?? err.response?.data ? (err.body?.message || err.response?.data?.message || 'Failed to update suppliers') : err.message || 'Failed to update suppliers'
       setError(message)
       toast.error(message)

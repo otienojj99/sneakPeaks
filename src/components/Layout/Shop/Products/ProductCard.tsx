@@ -19,7 +19,6 @@ interface Props {
     color?: string,
   ) => void;
   onQuickView: (product: Product) => void;
-  basePath?: string;
 }
 
 const ProductCard = ({
@@ -27,19 +26,10 @@ const ProductCard = ({
   index,
   onAddToCart,
   onQuickView,
-  basePath = "/shop",
 }: Props) => {
   const [hovered, setHovered] = useState(false);
 
-  console.log("🟢 ProductCard rendered:", {
-    index,
-    product,
-    productId: product?.id,
-    productName: product?.name,
-    slug: product?.slug,
-    sellingPrice: product?.selling_price,
-    featuredImage: product?.featured_image,
-  });
+  // console.log("🟢 ProductCard rendered:", {     index,     product,     productId: product?.id,     productName: product?.name,     slug: product?.slug,     sellingPrice: product?.selling_price,     featuredImage: product?.featured_image,   });
 
   return (
     <motion.a
@@ -50,7 +40,7 @@ const ProductCard = ({
       onBlur={() => setHovered(false)}
       className="group relative flex w-full flex-col overflow-hidden rounded-[28px] bg-[#F5F3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2"
       layout
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 1, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{

@@ -40,7 +40,7 @@ export const useBrand = (initialFilters?: BrandFilters) => {
 
     try{
         const response = await brandService.getAll(filters)
-        console.log("API response:", response)
+        // console.log("API response:", response)
         // setCategories(Array.isArray(response.data) ? response.data : [])
         setBrands(response.data.data)
 
@@ -78,7 +78,7 @@ export const useBrand = (initialFilters?: BrandFilters) => {
     async (data: BrandCreateData): Promise<Brand | null> => {
       setIsLoading(true)
       try {
-        console.log("Creating Brand with data:", data)
+        // console.log("Creating Brand with data:", data)
         const payload = {
         ...data,
         slug: generateSlug(data.name) // adding slug here
@@ -88,10 +88,10 @@ export const useBrand = (initialFilters?: BrandFilters) => {
         await fetchBrands() // Refresh list
         return response.data
       } catch (err: any) {
-         console.log("❌ FULL ERROR:", err)
-         console.log("❌ RESPONSE:", err.response)
-         console.log("❌ DATA:", err.response?.data)
-         console.log("❌ ERRORS:", err.response?.data?.errors)
+         // console.log("❌ FULL ERROR:", err)
+         // console.log("❌ RESPONSE:", err.response)
+         // console.log("❌ DATA:", err.response?.data)
+         // console.log("❌ ERRORS:", err.response?.data?.errors)
         const message = err.response?.data?.message || 'Failed to create Brand'
         toast.error(message)
         return null

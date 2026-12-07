@@ -102,6 +102,18 @@ const ProductQuickView = ({
       (image) => image.id !== product.featured_image?.id,
     ),
   ];
+  const availableColors = [
+    ...new Set(
+      product.variations
+        .map((variation) => variation.color ?? variation.attributes?.color)
+        .filter((variationColor): variationColor is string =>
+          Boolean(variationColor),
+        ),
+    ),
+  ];
+  const availableSizes = [
+    ...new Set(product.variations.map((variation) => variation.size).filter(Boolean)),
+  ];
 
   const activeImage = images[activeImageIndex];
   const whatsappMessage = encodeURIComponent(
@@ -112,7 +124,7 @@ const ProductQuickView = ({
     <AnimatePresence>
       {product && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -127,7 +139,7 @@ const ProductQuickView = ({
             role="dialog"
             aria-modal="true"
             aria-label={`${product.name} quick view`}
-            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-[28px] bg-[#F5F3EE] p-6 sm:p-8 grid sm:grid-cols-2 gap-8"
+            className="relative z-10 grid w-full max-w-3xl grid-cols-1 gap-4 overflow-y-auto overscroll-contain rounded-2xl bg-[#F5F3EE] p-4 max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] sm:grid-cols-2 sm:gap-8 sm:rounded-[28px] sm:p-8"
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -142,8 +154,8 @@ const ProductQuickView = ({
             </button>
 
             {/* Gallery */}
-            <div className="flex flex-col gap-3">
-              <div className="w-full aspect-square rounded-2xl overflow-hidden bg-white">
+            <div className="flex min-w-0 flex-col gap-3">
+              <div className="h-[30dvh] min-h-[160px] max-h-[260px] w-full overflow-hidden rounded-2xl bg-white sm:aspect-square sm:h-auto sm:max-h-none">
                 {activeImage ? (
                   <img
                     src={
@@ -152,7 +164,7 @@ const ProductQuickView = ({
                       activeImage.image_url
                     }
                     alt={`${product.brand?.name ?? ""} ${product.name}`}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-contain sm:object-cover"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[#8B8681]">
@@ -162,13 +174,13 @@ const ProductQuickView = ({
               </div>
 
               {images.length > 1 && (
-                <div className="flex gap-2 overflow-x-auto">
+                <div className="flex min-w-0 gap-2 overflow-x-auto">
                   {images.map((image, i) => (
                     <button
                       key={image.id}
                       onClick={() => setActiveImageIndex(i)}
                       aria-label={`View image ${i + 1}`}
-                      className="w-14 h-14 shrink-0 rounded-lg overflow-hidden border-2 transition-colors"
+                      className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 transition-colors sm:h-14 sm:w-14"
                       style={{
                         borderColor:
                           i === activeImageIndex ? "#CFFF04" : "transparent",
@@ -190,7 +202,7 @@ const ProductQuickView = ({
             </div>
 
             {/* Details */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               <div>
                 <p className="text-xs text-[#8B8681]">{product.brand?.name}</p>
                 <h2 className="font-display text-2xl text-[#14151A] mt-1">
@@ -224,24 +236,35 @@ const ProductQuickView = ({
                 </p>
               )}
 
-              {product.variations && product.variations.length > 0 && (
+              {availableColors.length > 0 && (
                 <div>
                   <p className="text-xs font-medium text-[#14151A] mb-2">
                     Color
                   </p>
-                  <div className="flex gap-2">
-                    {product.variations.map((c) => (
+                  <div className="flex flex-wrap gap-2">
+                    {availableColors.map((variationColor) => (
                       <button
-                        key={c.color}
-                        disabled={!c.stock}
-                        onClick={() => setColor(c.name)}
-                        aria-label={c.color}
-                        aria-pressed={color === c.color}
+                        key={variationColor}
+                        disabled={
+                          !product.variations.some(
+                            (variation) =>
+                              (variation.color ??
+                                variation.attributes?.color) ===
+                                variationColor &&
+                              variation.stock > 0,
+                          )
+                        }
+                        onClick={() => {
+                          setColor(variationColor);
+                          setSize(undefined);
+                        }}
+                        aria-label={variationColor}
+                        aria-pressed={color === variationColor}
                         className="w-8 h-8 rounded-full border-2 disabled:opacity-30 disabled:cursor-not-allowed"
                         style={{
-                          background: c.color ?? "#E4E0D8",
+                          background: variationColor,
                           borderColor:
-                            color === c.color ? "#CFFF04" : "#E4E0D8",
+                            color === variationColor ? "#CFFF04" : "#E4E0D8",
                         }}
                       />
                     ))}
@@ -249,27 +272,37 @@ const ProductQuickView = ({
                 </div>
               )}
 
-              {product.variations && product.variations.length > 0 && (
+              {availableSizes.length > 0 && (
                 <div>
                   <p className="text-xs font-medium text-[#14151A] mb-2">
                     Size
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {product.variations.map((s) => (
+                    {availableSizes.map((variationSize) => (
                       <button
-                        key={s.name}
-                        disabled={!s.stock}
-                        onClick={() => setSize(s.name)}
-                        aria-pressed={size === s.name}
+                        key={variationSize}
+                        disabled={
+                          !product.variations.some(
+                            (variation) =>
+                              variation.size === variationSize &&
+                              (!color ||
+                                (variation.color ??
+                                  variation.attributes?.color) === color) &&
+                              variation.stock > 0,
+                          )
+                        }
+                        onClick={() => setSize(variationSize)}
+                        aria-pressed={size === variationSize}
                         className="min-w-[40px] rounded-lg border px-2.5 py-1.5 text-xs font-medium disabled:opacity-30 disabled:cursor-not-allowed disabled:line-through transition-colors"
                         style={{
-                          borderColor: size === s.color ? "#14151A" : "#E4E0D8",
+                          borderColor:
+                            size === variationSize ? "#14151A" : "#E4E0D8",
                           background:
-                            size === s.color ? "#14151A" : "transparent",
-                          color: size === s.color ? "#F5F3EE" : "#14151A",
+                            size === variationSize ? "#14151A" : "transparent",
+                          color: size === variationSize ? "#F5F3EE" : "#14151A",
                         }}
                       >
-                        {s.name}
+                        {variationSize}
                       </button>
                     ))}
                   </div>

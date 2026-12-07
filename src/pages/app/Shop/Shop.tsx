@@ -78,7 +78,7 @@ const Shop = () => {
     [facests],
   );
 
-  console.log("🎯 sidebarColors computed:", sidebarColors);
+  // console.log("🎯 sidebarColors computed:", sidebarColors);
 
   const sidebarSizes: SizeOption[] = useMemo(
     () => (facests?.sizes ?? []).map((raw) => ({ id: raw, label: raw })),
@@ -167,11 +167,11 @@ const Shop = () => {
     console.group(
       `🔄 Tab: "${activeTab}" | Category: ${selectedCategoryId ?? "all"}`,
     );
-    console.log("📋 Filters:", filters);
-    console.log(`📦 Grid products: ${visibleProducts.length}`);
-    console.log(`📦 Deal products: ${dealProducts.length}`);
-    console.log(`📦 Trending products: ${trendingProducts.length}`);
-    console.log(`📦 New products: ${latestProducts.length}`);
+    // console.log("📋 Filters:", filters);
+    // console.log(`📦 Grid products: ${visibleProducts.length}`);
+    // console.log(`📦 Deal products: ${dealProducts.length}`);
+    // console.log(`📦 Trending products: ${trendingProducts.length}`);
+    // console.log(`📦 New products: ${latestProducts.length}`);
     console.groupEnd();
   }, [
     activeTab,

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import ProductSection from "./ProductSection";
 import type {
   GridColumns,
@@ -66,11 +65,7 @@ const ShopContent = ({
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+    <div
       className="
        w-full
       max-w-[1380px]
@@ -118,7 +113,7 @@ const ShopContent = ({
         onQuickView={(product) => console.log("Quick view:", product)}
         basePath="/shop"
       /> */}
-    </motion.div>
+    </div>
   );
 };
 

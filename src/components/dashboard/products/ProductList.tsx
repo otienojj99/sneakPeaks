@@ -287,15 +287,15 @@ const RowActionsMenu: React.FC<{
   const [open, setOpen] = useState(false);
 
   //  Testing: This should be the id of the same product
-  console.log("RowActionsMenu product id:", product.id);
+  // console.log("RowActionsMenu product id:", product.id);
 
   const handleAction = (action: () => void) => {
     action();
     setOpen(false);
 
-    console.log("RowActionsMenu product id:", product.id);
+    // console.log("RowActionsMenu product id:", product.id);
   };
-  console.log("RowActionsMenu product id:", product.id);
+  // console.log("RowActionsMenu product id:", product.id);
 
   return (
     <div className="relative">
@@ -588,27 +588,18 @@ const ProductList: React.FC<ProductListProps> = ({
                               alt={product.name}
                               className="h-full w-full object-cover"
                               onLoad={() => {
-                                console.log(
-                                  "🟢 Image loaded:",
-                                  featuredImage.thumbnail_url,
-                                );
+                                // console.log(                                   "🟢 Image loaded:",                                   featuredImage.thumbnail_url,                                 );
                               }}
                               onError={(e) => {
-                                console.log("🔴 IMAGE FAILED");
+                                // console.log("🔴 IMAGE FAILED");
 
-                                console.log("🔴 Product ID:", product.id);
+                                // console.log("🔴 Product ID:", product.id);
 
-                                console.log("🔴 Product Name:", product.name);
+                                // console.log("🔴 Product Name:", product.name);
 
-                                console.log(
-                                  "🔴 Attempted URL:",
-                                  featuredImage.thumbnail_url,
-                                );
+                                // console.log(                                   "🔴 Attempted URL:",                                   featuredImage.thumbnail_url,                                 );
 
-                                console.log(
-                                  "🔴 Full image object:",
-                                  featuredImage,
-                                );
+                                // console.log(                                   "🔴 Full image object:",                                   featuredImage,                                 );
 
                                 e.currentTarget.style.display = "none";
                               }}

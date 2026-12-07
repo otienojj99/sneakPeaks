@@ -132,7 +132,7 @@ export interface ProductVariation {
   sku: string;
   name: string;
   size: string;               // extracted from attributes
-  // color?: string;  
+  color?: string;
   attributes?: ProductVariationAttributes | null;  // optional, if you need it
   price_adjustment: number;
   final_price: number;       // calculated as base price + adjustment

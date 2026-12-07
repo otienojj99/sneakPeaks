@@ -26,13 +26,13 @@ export const useCartStore = create<CartStore>()(
       // ---- Actions ----
 
       addItem: ( product: Product, quantity: number = 1,variationId?: number,size?: string,color?: string) => {
-          console.log("🛒 cartStore.addItem called");
-        console.log("🛒 Product:", product);
-        console.log("🛒 Quantity:", quantity);
+          // console.log("🛒 cartStore.addItem called");
+        // console.log("🛒 Product:", product);
+        // console.log("🛒 Quantity:", quantity);
         if (quantity <= 0) return;
         const { items } = get();
 
-          console.log("🛒 Current cart items:", items);
+          // console.log("🛒 Current cart items:", items);
         const existing = items.find(
           (item)=>item.product.id === product.id &&
             item.variationId === variationId &&
@@ -40,7 +40,7 @@ export const useCartStore = create<CartStore>()(
             item.color === color
           )
 
-          console.log("🛒 cartStore.addItem called",  existing );
+          // console.log("🛒 cartStore.addItem called",  existing );
 
        
 

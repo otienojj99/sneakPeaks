@@ -148,7 +148,7 @@ import toast from "react-hot-toast";
 
 const ADMIN_PREFIX = import.meta.env.VITE_ADMIN_PREFIX_PATH;
 
-console.log(import.meta.env.VITE_ADMIN_PREFIX_PATH);
+// console.log(import.meta.env.VITE_ADMIN_PREFIX_PATH);
 
 interface AuthContextType {
   user: User | null;

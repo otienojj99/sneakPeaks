@@ -71,11 +71,9 @@ const brandService = {
     data:BrandCreateData
    ): Promise<ApiResponse<Brand>> => {
     const formData = buildFormData(data)
-    console.log("FormData:", formData, {
-       headers: { 'Content-Type': 'multipart/form-data' },
-    })
+    // console.log("FormData:", formData, {        headers: { 'Content-Type': 'multipart/form-data' },     })
     for (let pair of formData.entries()) {
-  console.log(pair[0], pair[1])
+  // console.log(pair[0], pair[1])
 }
     const brandRes = await API.post(
   ENDPOINTS.BRANDS,

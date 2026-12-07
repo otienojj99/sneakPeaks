@@ -22,7 +22,7 @@ const ProductSection = ({
   mobileColumns,
 }: Props) => {
   return (
-    <section className="flex-1 min-w-0 flex flex-col gap-8 m-4 px-4 sm:px-6 lg:px-2 ">
+    <section className="flex-1 min-w-0 flex flex-col gap-8 m-0 px-1 sm:m-4 sm:px-6 lg:px-2">
       {/* Mobile-only trigger for the sidebar drawer — remove/replace once
           your real toolbar (with its own Filter button) is wired in. */}
       <button

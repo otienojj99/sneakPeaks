@@ -326,10 +326,7 @@ const ProductVariationsSection: React.FC<ProductVariationsSectionProps> = ({
 
     try {
       await deleteVariation(productId, variationToDelete.id);
-      console.log({
-        productId,
-        variationId: variationToDelete.id,
-      });
+      // console.log({         productId,         variationId: variationToDelete.id,       });
       await fetchVariations(productId);
       setDeleteIndex(null);
       toast.success(
@@ -702,8 +699,8 @@ const ProductVariationsSection: React.FC<ProductVariationsSectionProps> = ({
           setOverrideImageId(img.id);
         }}
         onUploadNew={async (file) => {
-          console.log("🖼️ Upload click — productId:", productId);
-          console.log("🖼️ URL:", `/api/products/${productId}/images`);
+          // console.log("🖼️ Upload click — productId:", productId);
+          // console.log("🖼️ URL:", `/api/products/${productId}/images`);
           if (!productId) throw new Error("Save the product first");
           const uploaded = await uploadImage(productId, file, {
             color: formState.data.color || undefined,

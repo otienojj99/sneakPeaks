@@ -118,7 +118,7 @@ export const DiscountTypeSection: React.FC<SectionProps> = ({
     label: `${product.name} (${product.sku})`,
   }));
 
-  console.log("productOptions", productOptions);
+  // console.log("productOptions", productOptions);
 
   const productsLoading = loading;
 

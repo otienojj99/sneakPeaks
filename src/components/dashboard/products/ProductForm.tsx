@@ -220,12 +220,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
     initialValues: productToFormValues(product),
     validationSchema: productSchema,
     onSubmit: async (values, { setSubmitting, setErrors }) => {
-      console.log("ProductForm onSubmit called", {
-        values,
-        activeSection,
-        isBasicValid,
-        isEditing,
-      });
+      // console.log("ProductForm onSubmit called", {         values,         activeSection,         isBasicValid,         isEditing,       });
       try {
         const payload = {
           ...values,
@@ -240,7 +235,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
         }
         onClose();
       } catch (error: any) {
-        console.log("ProductForm submit error", error);
+        // console.log("ProductForm submit error", error);
         const msg = error.response?.data?.message || "Failed to save product";
         if (error.response?.data?.errors) {
           setErrors(error.response.data.errors);
@@ -258,19 +253,11 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
     const { name, sku, description } = formik.values;
     const valid =
       name.trim() !== "" && sku.trim() !== "" && description.trim() !== "";
-    console.log("ProductForm basic validity:", {
-      name,
-      sku,
-      description,
-      valid,
-    });
+    // console.log("ProductForm basic validity:", {       name,       sku,       description,       valid,     });
     return valid;
   }, [formik.values.name, formik.values.sku, formik.values.description]);
   useEffect(() => {
-    console.log("ProductForm completedSections update", {
-      isBasicValid,
-      completedSections: Array.from(completedSections),
-    });
+    // console.log("ProductForm completedSections update", {       isBasicValid,       completedSections: Array.from(completedSections),     });
     if (isBasicValid) {
       setCompletedSections((prev) => new Set([...prev, "basic"]));
     } else {
@@ -309,12 +296,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
   const currentIndex = sectionsList.indexOf(activeSection);
   const handleNext = () => {
-    console.log("ProductForm handleNext", {
-      activeSection,
-      currentIndex,
-      isBasicValid,
-      completedSections: Array.from(completedSections),
-    });
+    // console.log("ProductForm handleNext", {       activeSection,       currentIndex,       isBasicValid,       completedSections: Array.from(completedSections),     });
     for (let i = currentIndex + 1; i < sectionsList.length; i++) {
       if (isSectionAccessible(sectionsList[i])) {
         setActiveSection(sectionsList[i] as any);
@@ -446,11 +428,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
         {/* ===== FORM BODY (with sidebar navigation) ===== */}
         <form
           onSubmit={(e) => {
-            console.log("ProductForm form onSubmit event", {
-              activeSection,
-              isBasicValid,
-              isSubmitting: formik.isSubmitting,
-            });
+            // console.log("ProductForm form onSubmit event", {               activeSection,               isBasicValid,               isSubmitting: formik.isSubmitting,             });
             e.preventDefault();
             formik.handleSubmit(e);
           }}
@@ -1092,31 +1070,31 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
             {activeSection === "images" && (
               <>
-                {console.log("🖼️ Images section rendering", {
+                {null /* console.log("🖼️ Images section rendering", {
                   activeSection,
                   isEditing,
                   productId: product?.id,
                   productExists: !!product,
-                })}
+                }) */}
                 <div className="space-y-6">
                   <h3 className="text-lg font-semibold text-gray-900">
                     Product Images
                   </h3>
                   {isEditing && product?.id ? (
                     <>
-                      {console.log("📤 Rendering ProductImagesSection", {
+                      {null /* console.log("📤 Rendering ProductImagesSection", {
                         productId: product.id,
                         isEditing,
-                      })}
+                      }) */}
                       <ProductImagesSection productId={product.id} />
                     </>
                   ) : (
                     <>
-                      {console.log("⚠️ ProductImagesSection NOT rendered", {
+                      {null /* console.log("⚠️ ProductImagesSection NOT rendered", {
                         isEditing,
                         productId: product?.id,
                         reason: !isEditing ? "Not editing" : "No product ID",
-                      })}
+                      }) */}
                       <p className="text-sm text-gray-500">
                         Images can only be managed after the product is created.
                         Save the product first, then you can upload images.
@@ -1430,12 +1408,12 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 </div>
                 {isEditing && product && (
                   <>
-                    {console.log("🖼️ Images section in SEO rendering", {
+                    {null /* console.log("🖼️ Images section in SEO rendering", {
                       activeSection: "seo",
                       isEditing,
                       productId: product?.id,
                       productExists: !!product,
-                    })}
+                    }) */}
                     <ProductImagesSection
                       productId={product.id}
                       existingImages={product.gallery_images || []}

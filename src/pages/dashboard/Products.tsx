@@ -57,7 +57,7 @@ const Products = () => {
   const handleCreate = () => {
     setEditingCategory(null);
     setModalOpen(true); // ✅ ALWAYS open
-    console.log("CLICKED"); // 👈 check this
+    // console.log("CLICKED"); // 👈 check this
   };
 
   // const handleEdit = (category: Category) => {
@@ -89,9 +89,9 @@ const Products = () => {
         await updateProduct(editingProduct.id, data);
         toast.success("Product updated");
       } else {
-        console.log("Creating product with data:", data); // Debug log
+        // console.log("Creating product with data:", data); // Debug log
         await createProduct(data);
-        console.log("Product created successfully");
+        // console.log("Product created successfully");
         toast.success("Product created");
       }
       setModalOpen(false);

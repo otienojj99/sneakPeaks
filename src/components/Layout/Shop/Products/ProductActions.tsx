@@ -30,7 +30,7 @@ const ProductActions = ({
     e.preventDefault();
     e.stopPropagation();
 
-    console.log("🛒 ProductActions - Add to cart:", product);
+    // console.log("🛒 ProductActions - Add to cart:", product);
     onAddToCart(product);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1400);

@@ -59,8 +59,8 @@ export const useProducts1 = (initialFilters?: Partial<ProductFilters>) => {
     setIsLoading(true);
     try {
       const response = await productService.getById(id);
-      console.log('useProducts1.fetchProduct - raw response:', response);
-      console.log('useProducts1.fetchProduct - response.data:', response.data);
+      // console.log('useProducts1.fetchProduct - raw response:', response);
+      // console.log('useProducts1.fetchProduct - response.data:', response.data);
       setSelectedProduct(response.data);
       return response.data;
     } catch (err: any) {

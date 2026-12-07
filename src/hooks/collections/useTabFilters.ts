@@ -127,9 +127,9 @@ export const useTabFilters = (initialTab: TabId = 'all') => {
       ...overrides,
       page: 1, // reset page
     };
-     console.log(`🔄 applyTab called for: "${tabId}"`);
-    console.log(`📋 Overrides:`, overrides);
-    console.log(`📋 New filters:`, newFilters);
+     // console.log(`🔄 applyTab called for: "${tabId}"`);
+    // console.log(`📋 Overrides:`, overrides);
+    // console.log(`📋 New filters:`, newFilters);
 
     setOverrides(overrides);
     setActiveTab(tabId);

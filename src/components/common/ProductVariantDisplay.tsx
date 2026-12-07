@@ -51,9 +51,9 @@ const VariantSwiper: React.FC<VariantSwiperProps> = ({
   const visibleVariants = variants.slice(startIndex, startIndex + itemsPreview);
 
   // print inStock status of each variant for debugging
-  console.log("Variant stock status:");
+  // console.log("Variant stock status:");
   variants.forEach((variant) => {
-    console.log(`Variant ID: ${variant.id}, In Stock: ${variant.inStock}`);
+    // console.log(`Variant ID: ${variant.id}, In Stock: ${variant.inStock}`);
   });
 
   return (

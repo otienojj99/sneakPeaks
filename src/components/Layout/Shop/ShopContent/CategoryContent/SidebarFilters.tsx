@@ -63,7 +63,7 @@ const SidebarFilters = ({
   };
 
   const handleSelectCategory = (id: number) => {
-    console.log("🎯 SidebarFilters → onSelectCategory called with:", id);
+    // console.log("🎯 SidebarFilters → onSelectCategory called with:", id);
     const next = id === categoryId ? undefined : id;
     if (!isCategoryControlled) {
       setInternalCategoryId(next);
@@ -168,10 +168,10 @@ const SidebarFilters = ({
     });
   };
 
-  console.log("🎨 SidebarFilters — colors prop:", colors);
-  console.log("🎨 SidebarFilters — colors length:", colors?.length);
+  // console.log("🎨 SidebarFilters — colors prop:", colors);
+  // console.log("🎨 SidebarFilters — colors length:", colors?.length);
   {
-    console.log("🎨 Rendering ColorFilter with:", colors);
+    // console.log("🎨 Rendering ColorFilter with:", colors);
   }
 
   return (

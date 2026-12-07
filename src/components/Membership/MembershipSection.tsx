@@ -33,33 +33,11 @@ const MembershipSection = () => {
               }}
               whileHover={{ rotate: 8 }}
             >
-              <svg
-                viewBox="0 0 420 260"
-                className="w-80 sm:w-96 h-auto drop-shadow-[0_35px_45px_rgba(0,0,0,0.5)]"
-              >
-                <path
-                  d="M40 190 C 40 150, 70 140, 110 138 C 150 136, 170 110, 220 100
-                     C 270 90, 300 95, 330 115 C 360 135, 380 150, 380 175
-                     L 380 195 C 380 205, 372 210, 360 210
-                     L 60 210 C 48 210, 40 202, 40 190 Z"
-                  fill="#F5F3EE"
-                />
-                <path
-                  d="M110 138 C 150 136, 170 110, 220 100 C 250 94, 272 95, 292 102"
-                  stroke="#CFFF04"
-                  strokeWidth="7"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-                <rect
-                  x="60"
-                  y="196"
-                  width="300"
-                  height="14"
-                  rx="7"
-                  fill="#CFFF04"
-                />
-              </svg>
+              <img
+                src="/assets/lifestyle/Olive-Green-Retro-Basketball-Sneaker.webp"
+                alt="Olive green retro basketball sneaker"
+                className="w-280 sm:w-96 h-auto drop-shadow-[0_35px_45px_rgba(0,0,0,0.5)]"
+              />
             </motion.div>
           </div>
         </div>

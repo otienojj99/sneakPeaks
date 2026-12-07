@@ -56,13 +56,7 @@ const InventoryCountDetail = ({
   onChangeStatus,
   onRefresh,
 }: InventoryCountDetailProps) => {
-  console.log("InventoryCountDetail props:", {
-    count,
-    items,
-    isLoading,
-    isUpdating,
-    canEdit,
-  });
+  // console.log("InventoryCountDetail props:", {     count,     items,     isLoading,     isUpdating,     canEdit,   });
 
   const [showDeleteConfirm, setShowDeleteConfirm] = useState<number | null>(
     null,
@@ -76,7 +70,7 @@ const InventoryCountDetail = ({
   }
 
   if (!count) {
-    console.log('Count is null or undefined, showing "Count not found"');
+    // console.log('Count is null or undefined, showing "Count not found"');
     return <div className="p-8 text-center text-red-500">Count not found</div>;
   }
 

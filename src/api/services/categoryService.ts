@@ -68,11 +68,9 @@ const categoryService = {
     data:CategoryCreateData
    ): Promise<ApiResponse<Category>> => {
     const formData = buildFormData(data)
-    console.log("FormData:", formData, {
-       headers: { 'Content-Type': 'multipart/form-data' },
-    })
+    // console.log("FormData:", formData, {        headers: { 'Content-Type': 'multipart/form-data' },     })
     for (let pair of formData.entries()) {
-  console.log(pair[0], pair[1])
+  // console.log(pair[0], pair[1])
 }
     const response = await API.post(
   ENDPOINTS.CATEGORIES,

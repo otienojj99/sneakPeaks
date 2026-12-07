@@ -9,7 +9,7 @@ interface Props {
   onSelect: (id: string | undefined) => void;
 }
 const ColorFilter = ({ options, selected, onSelect }: Props) => {
-  console.log("🎨 ColorFilter received:", options);
+  // console.log("🎨 ColorFilter received:", options);
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
       {options.map((color) => {

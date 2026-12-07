@@ -32,7 +32,7 @@ const ShopTabs = ({ onChange }: Props) => {
 
   // log the products that are currently being rendered based on the active tab
   useEffect(() => {
-    console.log("Active tab changed:", activeId);
+    // console.log("Active tab changed:", activeId);
   }, [activeId]);
 
   return (

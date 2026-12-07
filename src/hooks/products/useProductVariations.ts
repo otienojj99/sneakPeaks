@@ -29,7 +29,7 @@ export function useProductVariations(): UseProductVariationsReturn {
     setVariations([]);
     try {
       const res = await productService.getVariations(productId);
-      console.log(`Fetched variations for product ID: ${productId}`, res);
+      // console.log(`Fetched variations for product ID: ${productId}`, res);
       if (res.success) setVariations(res.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch');
@@ -41,7 +41,7 @@ export function useProductVariations(): UseProductVariationsReturn {
   const addVariation = useCallback(
     async (productId: number, data: Omit<ProductVariation, 'id'>) => {
       try {
-        console.log(`Creating variation for product ID: ${productId}`, data);
+        // console.log(`Creating variation for product ID: ${productId}`, data);
         const res = await productService.createVariation(productId, data);
         if (res.success) setVariations((prev) => [...prev, res.data]);
         setError(null);
@@ -57,7 +57,7 @@ export function useProductVariations(): UseProductVariationsReturn {
   const updateVariation = useCallback(
     async (productId: number, variationId: number, data: Partial<ProductVariation>) => {
       try {
-        console.log(`Updating variation for product ID: ${productId}`, { variationId, data });
+        // console.log(`Updating variation for product ID: ${productId}`, { variationId, data });
         const res = await productService.updateVariation(productId, variationId, data);
         if (res.success) {
           setVariations((prev) => prev.map((v) => (v.id === variationId ? res.data : v)));

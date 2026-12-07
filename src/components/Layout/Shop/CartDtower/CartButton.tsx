@@ -9,7 +9,7 @@ const CartButton = () => {
   const count = useCartStore((state) => state.totalItemCount());
   const openDrawer = useCartDrawerStore((state) => state.open);
 
-  console.log("Clicked", openDrawer);
+  // console.log("Clicked", openDrawer);
 
   const [bump, setBump] = useState(false);
 

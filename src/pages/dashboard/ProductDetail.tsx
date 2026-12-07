@@ -17,9 +17,9 @@ const ProductDetail = () => {
   const { selectedProduct, fetchProduct, isLoading } = useProducts1();
   const [product, setProduct] = useState<any>(null);
 
-  console.log("Product:", product);
-  console.log("product.variants:", product?.variants);
-  console.log("product.variations:", product?.variations);
+  // console.log("Product:", product);
+  // console.log("product.variants:", product?.variants);
+  // console.log("product.variations:", product?.variations);
   const [selectedVariant, setSelectedVariant] = useState<{
     id: string | number;
   } | null>(null);
@@ -29,7 +29,7 @@ const ProductDetail = () => {
       const result = await fetchProduct(productId);
       if (result) {
         setProduct(result);
-        console.log("ProductDetail.loadProduct - fetched product:", result);
+        // console.log("ProductDetail.loadProduct - fetched product:", result);
       } else {
         toast.error("Failed to load product");
         navigate("/dashboard/products");
@@ -89,9 +89,9 @@ const ProductDetail = () => {
       }))
     : [];
 
-  console.log("VARIANTS", variants);
-  console.log("Product JSON Variations", product?.variations);
-  console.log("Database Variations", variations);
+  // console.log("VARIANTS", variants);
+  // console.log("Product JSON Variations", product?.variations);
+  // console.log("Database Variations", variations);
 
   const StockStatus = ({ stock }: { stock: number }) => {
     if (stock <= 0)

@@ -11,23 +11,23 @@ export const useInventoryCount = (countId?: number) => {
   const [loading, setLoading] = useState(false);
 
   const fetchCount = useCallback(async () => {
-    console.log('fetchCount called with countId:', countId);
+    // console.log('fetchCount called with countId:', countId);
     if (!countId){
-      console.log('No countId, returning');
+      // console.log('No countId, returning');
        return;
     }
     setLoading(true);
     try {
-       console.log('Calling inventoryCountService.getById for id:', countId);
+       // console.log('Calling inventoryCountService.getById for id:', countId);
       
       const countRes = await inventoryCountService.getInventoryCountById(countId);
-      console.log('countRes:', countRes);
+      // console.log('countRes:', countRes);
 
-      console.log('Calling inventoryCountItemService.getAll for countId:', countId);
+      // console.log('Calling inventoryCountItemService.getAll for countId:', countId);
       const itemsRes = await inventoryCountItemService.getAllItems({ inventory_count_id: countId });
-      console.log('itemsRes:', itemsRes);
+      // console.log('itemsRes:', itemsRes);
 
-      console.log('fetchCount API responses:', { countRes, itemsRes });
+      // console.log('fetchCount API responses:', { countRes, itemsRes });
       setCount(countRes.data);
       setItems(itemsRes.data);
     } catch (err) {
@@ -39,7 +39,7 @@ export const useInventoryCount = (countId?: number) => {
   }, [countId]);
 
    useEffect( () => {
-    console.log('🔄 useEffect triggered, calling fetchCount');
+    // console.log('🔄 useEffect triggered, calling fetchCount');
     fetchCount();
    }, [fetchCount]);
 
