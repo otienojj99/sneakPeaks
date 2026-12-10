@@ -1,5 +1,6 @@
 // import React from "react";
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { LayoutGroup } from "framer-motion";
 import type { Product } from "../../../../types/product.types";
 import type {
@@ -25,17 +26,6 @@ interface Props {
   basePath?: string;
 }
 
-const colClass: Record<GridColumns, string> = {
-  2: "sm:grid-cols-2",
-  3: "sm:grid-cols-2 lg:grid-cols-3",
-  4: "sm:grid-cols-3 lg:grid-cols-4",
-};
-
-const mobileColClass: Record<MobileGridColumns, string> = {
-  1: "grid-cols-1",
-  2: "grid-cols-2",
-};
-
 const ProductGrid = ({
   products = [],
   isLoading = false,
@@ -53,11 +43,21 @@ const ProductGrid = ({
   
 
   const addItem = useCartStore((state) => state.addItem);
+  const gridStyle: CSSProperties & {
+    "--mobile-grid-columns": number;
+    "--tablet-grid-columns": number;
+    "--desktop-grid-columns": number;
+  } = {
+    "--mobile-grid-columns": mobileColumns,
+    "--tablet-grid-columns": columns === 4 ? 3 : 2,
+    "--desktop-grid-columns": columns,
+  };
 
   return (
     <LayoutGroup>
       <div
-        className={`grid ${mobileColClass[mobileColumns]} ${colClass[columns]} gap-x-1 gap-y-1 sm:gap-x-6 sm:gap-y-10 lg:gap-8`}
+        className="product-grid grid gap-x-1 gap-y-1 sm:gap-x-6 sm:gap-y-10 lg:gap-8"
+        style={gridStyle}
         role={isLoading ? "status" : undefined}
         aria-label={isLoading ? "Loading products" : undefined}
       >

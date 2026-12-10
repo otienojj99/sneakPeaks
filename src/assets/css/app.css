@@ -3,6 +3,21 @@
 @tailwind components;
 @tailwind utilities;
 
+.product-grid {
+  grid-template-columns: repeat(var(--mobile-grid-columns), minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .product-grid {
+    grid-template-columns: repeat(var(--tablet-grid-columns), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(var(--desktop-grid-columns), minmax(0, 1fr));
+  }
+}
 
 
 :root {
