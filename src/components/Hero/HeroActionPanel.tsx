@@ -1,19 +1,46 @@
 // import React from "react";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import {
-  ArrowRight,
-  X as XIcon,
-  MessageCircle,
-  Music2,
-} from "lucide-react";
-import { FaFacebookF, FaInstagram } from "react-icons/fa6";
+  FaFacebookF,
+  FaInstagram,
+  FaTiktok,
+  FaWhatsapp,
+  FaXTwitter,
+} from "react-icons/fa6";
+import { getWhatsAppUrl } from "../../utils/whatsapp";
 
 const socials = [
-  { icon: FaInstagram, label: "Instagram", href: "#" },
-  { icon: Music2, label: "TikTok", href: "#" },
-  { icon: FaFacebookF, label: "Facebook", href: "#" },
-  { icon: XIcon, label: "X", href: "#" },
-  { icon: MessageCircle, label: "WhatsApp", href: "#" },
+  {
+    icon: FaInstagram,
+    label: "Instagram",
+    href: "https://www.instagram.com/sneakyfy_/?hl=en",
+    className: "bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white",
+  },
+  {
+    icon: FaTiktok,
+    label: "TikTok",
+    href: "https://www.tiktok.com/@sneakyfy?lang=en",
+    className: "bg-[#14151A] text-white",
+  },
+  {
+    icon: FaFacebookF,
+    label: "Facebook",
+    href: "https://web.facebook.com/profile.php?id=61591241240337",
+    className: "bg-[#1877F2] text-white",
+  },
+  {
+    icon: FaXTwitter,
+    label: "X",
+    href: "#",
+    className: "bg-[#14151A] text-white",
+  },
+  {
+    icon: FaWhatsapp,
+    label: "WhatsApp",
+    href: getWhatsAppUrl("Hi, I would like to know more about your products."),
+    className: "bg-[#25D366] text-[#14151A]",
+  },
 ];
 
 /**
@@ -50,15 +77,19 @@ const HeroActionPanel = () => {
             <span className="hidden sm:block text-xs text-[#8B8681] mr-1">
               Follow us
             </span>
-            {socials.map(({ icon: Icon, label, href }) => (
+            {socials.map(({ icon: Icon, label, href, className }) => (
               <motion.a
                 key={label}
                 href={href}
                 aria-label={label}
-                whileHover={{ y: -2 }}
-                className="w-10 h-10 rounded-full border border-[#E4E0D8] bg-white flex items-center justify-center text-[#14151A] hover:border-[#14151A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A]"
+                title={label}
+                target={href.startsWith("https://") ? "_blank" : undefined}
+                rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}
+                whileHover={{ y: -3, scale: 1.1 }}
+                whileTap={{ scale: 0.96 }}
+                className={`flex h-12 w-12 items-center justify-center rounded-full shadow-md transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14151A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F3EE] ${className}`}
               >
-                <Icon size={16} strokeWidth={1.75} />
+                <Icon size={21} aria-hidden="true" />
               </motion.a>
             ))}
           </div>

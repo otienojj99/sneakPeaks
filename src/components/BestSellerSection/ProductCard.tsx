@@ -82,7 +82,7 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
           : "0 10px 26px -14px rgba(20,21,26,0.1)",
       }}
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[28px] bg-[#F5F3EE]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[28px] bg-white">
         <div className="absolute left-5 top-5 z-10">
           <ProductBadge badge={badge} hovered={hovered} />
         </div>
@@ -93,6 +93,7 @@ const ProductCard = ({ product, index, onQuickView }: Props) => {
           ribbon={ribbon}
           image={imageUrl}
           alt={name}
+          fit="contain"
         />
       </div>
 

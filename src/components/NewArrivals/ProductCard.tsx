@@ -75,11 +75,12 @@ const ProductCard: React.FC<Props> = ({ product, index, onQuickView }) => {
       }}
     >
       <ProductBadges badges={badges} hovered={hovered} />
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[32px] bg-[#F5F3EE]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[32px] bg-white">
         <ProductImage
           accent={accent}
           rotation={rotation}
           hovered={hovered}
+          fit="contain"
           image={
             product.featured_image?.image_url ??
             product.gallery_images?.[0]?.image_url ??

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 // import type { Product } from "./types";
 import type { Product } from "../../../../types/product.types";
+import { getWhatsAppUrl } from "../../../../utils/whatsapp";
 
 interface Props {
   product: Product | null;
@@ -22,7 +23,7 @@ interface Props {
     color?: string,
     size?: string,
   ) => void;
-  /** Base path for full product pages, e.g. "/shop" -> "/shop/:slug" */
+  /** Base path for product pages, e.g. "/shop" -> "/shop/:slug". */
   basePath?: string;
 }
 
@@ -116,9 +117,10 @@ const ProductQuickView = ({
   ];
 
   const activeImage = images[activeImageIndex];
-  const whatsappMessage = encodeURIComponent(
-    `Hi! I'd like to order: ${product.brand} ${product.name} (${product.selling_price}) — ${window.location.origin}${basePath}/${product.slug}`,
-  );
+  const whatsappMessage = [
+    `Hi, I would like to order, ${product.name}`,
+    `${window.location.origin}${basePath}/${product.slug}`,
+  ].join("\n");
 
   return (
     <AnimatePresence>
@@ -164,7 +166,7 @@ const ProductQuickView = ({
                       activeImage.image_url
                     }
                     alt={`${product.brand?.name ?? ""} ${product.name}`}
-                    className="h-full w-full object-contain sm:object-cover"
+                    className="h-full w-full object-contain"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[#8B8681]">
@@ -349,7 +351,7 @@ const ProductQuickView = ({
               </div>
 
               <a
-                href={`https://wa.me/?text=${whatsappMessage}`}
+                href={getWhatsAppUrl(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 px-5 py-2.5 text-sm font-semibold text-[#14151A] hover:bg-[#25D366]/10 transition-colors"

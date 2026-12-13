@@ -7,6 +7,7 @@ interface Props {
   hovered?: boolean;
   image?: string | null;
   alt?: string;
+  fit?: "contain" | "cover";
 }
 
 const ProductImage: React.FC<Props> = ({
@@ -15,6 +16,7 @@ const ProductImage: React.FC<Props> = ({
   hovered,
   image,
   alt,
+  fit = "cover",
 }) => {
   const [errored, setErrored] = useState(false);
 
@@ -23,7 +25,9 @@ const ProductImage: React.FC<Props> = ({
       <motion.img
         src={image}
         alt={alt}
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 h-full w-full ${
+          fit === "contain" ? "object-contain" : "object-cover"
+        }`}
         loading="lazy"
         onError={() => setErrored(true)}
         animate={{ scale: hovered ? 1.06 : 1 }}

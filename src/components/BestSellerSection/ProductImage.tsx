@@ -9,6 +9,7 @@ interface Props {
   ribbon?: string;
   image?: string;
   alt?: string;
+  fit?: "contain" | "cover";
 }
 
 const ProductImage = ({
@@ -18,6 +19,7 @@ const ProductImage = ({
   ribbon,
   image,
   alt = "",
+  fit = "cover",
 }: Props) => {
   const [errored, setErrored] = useState(false);
   const showImage = !!image && !errored;
@@ -33,7 +35,9 @@ const ProductImage = ({
         <motion.img
           src={image}
           alt={alt}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full ${
+            fit === "contain" ? "object-contain" : "object-cover"
+          }`}
           loading="lazy"
           onError={() => setErrored(true)}
           animate={{ scale: hovered ? 1.06 : 1 }}

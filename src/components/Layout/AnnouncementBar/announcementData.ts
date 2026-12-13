@@ -1,5 +1,6 @@
 import { Rocket, Flame, Package, MessageCircle, Star, Gift } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { getWhatsAppUrl } from "../../../utils/whatsapp";
 
 
 export interface AnnouncementItemData {
@@ -35,7 +36,7 @@ export const announcements: AnnouncementItemData[] = [
     icon: MessageCircle,
     message: "Need Help Choosing? Chat with our footwear specialist on WhatsApp.",
     actionLabel: "Start Chat",
-    actionHref: "#",
+    actionHref: getWhatsAppUrl("Hi, I would like to know more about your products."),
   },
   {
     id: "restocked",

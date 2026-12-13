@@ -1,6 +1,10 @@
 // import React from "react";
 import { motion } from "framer-motion";
 import { Phone, MessageCircle, Mail, Clock, MapPin } from "lucide-react";
+import {
+  getWhatsAppTelephoneUrl,
+  getWhatsAppUrl,
+} from "../../utils/whatsapp";
 
 const FooterContact = () => {
     return (
@@ -13,7 +17,10 @@ const FooterContact = () => {
     >
       <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-[#F5F3EE] mb-1">Get In Touch</h3>
 
-      <a href="#" className="flex items-center gap-3 group focus:outline-none">
+      <a
+        href={getWhatsAppUrl("Hi, I would like to know more about your products.")}
+        className="flex items-center gap-3 group focus:outline-none"
+      >
         <span className="w-9 h-9 rounded-full bg-[#CFFF04] flex items-center justify-center shrink-0">
           <MessageCircle size={15} className="text-[#14151A]" />
         </span>
@@ -26,8 +33,8 @@ const FooterContact = () => {
       </a>
 
       <div className="flex flex-col gap-3 text-sm text-[#8B8681]">
-        <a href="tel:+254700000000" className="flex items-center gap-3 hover:text-[#F5F3EE] transition-colors focus:outline-none">
-          <Phone size={15} className="shrink-0" /> +254 700 000 000
+        <a href={getWhatsAppTelephoneUrl()} className="flex items-center gap-3 hover:text-[#F5F3EE] transition-colors focus:outline-none">
+          <Phone size={15} className="shrink-0" /> +254 183 821 349
         </a>
         <a href="mailto:info@sneakyfy.com" className="flex items-center gap-3 hover:text-[#F5F3EE] transition-colors focus:outline-none">
           <Mail size={15} className="shrink-0" /> info@sneakyfy.com

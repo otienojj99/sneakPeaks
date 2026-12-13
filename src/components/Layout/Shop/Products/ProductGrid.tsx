@@ -7,6 +7,7 @@ import type {
   GridColumns,
   MobileGridColumns,
 } from "../../ProductToolbar/GridSwitcher";
+import type { ProductImageSizes } from "./ProductImage";
 import ProductCard from "./ProductCard";
 import ProductQuickView from "./ProductQuickView";
 import { useCartStore } from "../../Shop/store/cart/cartStore";
@@ -52,6 +53,11 @@ const ProductGrid = ({
     "--tablet-grid-columns": columns === 4 ? 3 : 2,
     "--desktop-grid-columns": columns,
   };
+  const imageSizes: ProductImageSizes = {
+    mobile: mobileColumns === 1 ? "large" : "medium",
+    tablet: columns === 4 ? "medium" : "large",
+    desktop: columns === 2 ? "large" : "medium",
+  };
 
   return (
     <LayoutGroup>
@@ -81,6 +87,7 @@ const ProductGrid = ({
                 key={product.id}
                 product={product}
                 index={i}
+                imageSizes={imageSizes}
                 onAddToCart={(product) => addItem(product, 1)}
                 onQuickView={setQuickViewProduct}
               />

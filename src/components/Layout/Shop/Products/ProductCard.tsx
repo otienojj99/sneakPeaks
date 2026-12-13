@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 // import type { Product } from "./types";
 import type { Product } from "../../../../types/product.types";
 import ProductImage from "./ProductImage";
+import type { ProductImageSizes } from "./ProductImage";
 import ProductBadge from "./ProductBadg";
 import ProductActions from "./ProductActions";
 import ProductInfo from "./ProductInfo";
@@ -11,6 +12,7 @@ import ProductInfo from "./ProductInfo";
 interface Props {
   product: Product;
   index: number;
+  imageSizes: ProductImageSizes;
   onAddToCart: (
     product: Product,
     quantity?: number,
@@ -24,6 +26,7 @@ interface Props {
 const ProductCard = ({
   product,
   index,
+  imageSizes,
   onAddToCart,
   onQuickView,
 }: Props) => {
@@ -58,7 +61,11 @@ const ProductCard = ({
     >
       <div className="relative">
         <ProductBadge product={product} />
-        <ProductImage product={product} hovered={hovered} />
+        <ProductImage
+          product={product}
+          hovered={hovered}
+          imageSizes={imageSizes}
+        />
         <ProductActions
           product={product}
           hovered={hovered}

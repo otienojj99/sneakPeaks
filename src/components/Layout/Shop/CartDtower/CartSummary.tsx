@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { useCartStore } from "../../Shop/store/cart/cartStore";
 import { formatPrice } from "../Products/productHelpers";
+import { getWhatsAppUrl } from "../../../../utils/whatsapp";
 
 interface Props {
   onNavigate: (href: string) => void;
@@ -11,13 +12,9 @@ interface Props {
 const CartSummary = ({ onNavigate }: Props) => {
   const items = useCartStore((s) => s.items);
   const totalPrice = useCartStore((s) => s.totalPrice());
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(
-    /\D/g,
-    "",
-  );
-  const whatsappMessage = encodeURIComponent(
+  const whatsappMessage =
     [
-      "Hi, I would like to request these items:",
+      "Hi, I would like to order:",
       ...items.map((item) => {
         const options = [
           item.size && `Size: ${item.size}`,
@@ -31,8 +28,7 @@ const CartSummary = ({ onNavigate }: Props) => {
         )}`;
       }),
       `Subtotal: ${formatPrice(totalPrice)}`,
-    ].join("\n"),
-  );
+    ].join("\n");
 
   return (
     <div className="border-t border-[#E4E0D8] bg-[#F5F3EE] px-6 py-5 flex flex-col gap-4">
@@ -47,7 +43,7 @@ const CartSummary = ({ onNavigate }: Props) => {
       </p>
 
       <motion.a
-        href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+        href={getWhatsAppUrl(whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
         whileHover={{
