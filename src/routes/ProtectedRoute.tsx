@@ -2,8 +2,9 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import NotFound from "../pages/errors/NotFound";
 
-const ADMIN_PREFIX = import.meta.env.VITE_ADMIN_PREFIX_PATH;
+// const ADMIN_PREFIX = import.meta.env.VITE_ADMIN_PREFIX_PATH;
 const ADMIN_ROLES = ["super_admin", "admin1", "admin2"];
 
 export default function ProtectedRoute({
@@ -17,7 +18,7 @@ export default function ProtectedRoute({
 
   // Not logged in → go to admin login (secret path)
   if (!isAuthenticated || !user) {
-    return <Navigate to={`${ADMIN_PREFIX}/login`} replace />;
+    return <NotFound />;
   }
 
   // Logged in but not admin → pretend the dashboard doesn't exist

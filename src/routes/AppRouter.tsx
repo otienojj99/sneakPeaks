@@ -4,6 +4,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "../components/dashboard/layout/DashboardLayout";
 import Home from "../pages/app/Landing/Home";
 import Shop from "../pages/app/Shop/Shop";
+import LoadingSpinner from "../components/common/LoadingSpinner";
 
 // Auth
 import Login from "../pages/auth/Auth";          // 👈 customer login
@@ -35,11 +36,7 @@ const AppRouter = () => {
 
   // Avoid flash of wrong page while auth restores
   if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-sm text-gray-500">
-        Loading…
-      </div>
-    );
+    return <LoadingSpinner label="Loading your experience" />;
   }
 
   return (
